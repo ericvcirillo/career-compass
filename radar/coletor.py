@@ -25,6 +25,7 @@ import concurrent.futures as cf
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -377,9 +378,9 @@ def lever(emp):
         if not cargo_aceito(j.get("text")):
             continue
         cat = j.get("categories") or {}
-        local = " / ".join(filter(None, [cat.get("location"), ", ".join(cat.get("allLocations") or []),
-                                         j.get("workplaceType"), j.get("country")]))
-        ok, obs = local_aceito(local, emp.get("aceitar_todos_locais"), j.get("text"))
+        so_local = " / ".join(filter(None, [cat.get("location"), ", ".join(cat.get("allLocations") or []), j.get("country")]))
+        local = " / ".join(filter(None, [so_local, j.get("workplaceType")]))
+        ok, obs = local_aceito(so_local, emp.get("aceitar_todos_locais"), j.get("text"))
         if not ok:
             continue
         listas = "\n".join(f"{l.get('text')}:\n{texto_puro(l.get('content'))}" for l in j.get("lists") or [])
@@ -547,9 +548,24 @@ def argumento(nome):
     return sys.argv[sys.argv.index(nome) + 1] if nome in sys.argv and sys.argv.index(nome) + 1 < len(sys.argv) else None
 
 
+FLAGS = {"--sem-marcar": 0, "--linkedin-ids": 1, "--janela-linkedin": 1, "--fontes": 1}
+
+
+def conferir_argumentos():
+    """Para antes de coletar se vier --help ou flag desconhecida (senão a coleta roda e marca vistas)."""
+    args, i = sys.argv[1:], 0
+    while i < len(args):
+        if args[i] not in FLAGS:
+            sys.exit(f"Opções: {', '.join(FLAGS)}" + ("" if args[i] in ("-h", "--help") else f" (recebi '{args[i]}')"))
+        i += 1 + FLAGS[args[i]]
+        if i > len(args):
+            sys.exit(f"{args[i - 2]} precisa de um valor")
+
+
 def main():
     global JANELA_LINKEDIN_DIAS
     sys.stdout.reconfigure(encoding="utf-8")
+    conferir_argumentos()
     carregar_config()
     if not CFG.get("configurado"):
         sys.exit("O radar ainda não foi configurado. Rode a etapa 4 (/radar) para preencher config.json.")
@@ -610,7 +626,9 @@ def main():
     arquivo.write_text(json.dumps({"data": hoje, "erros": sorted(erros), "vagas": novas},
                                   ensure_ascii=False, indent=2), encoding="utf-8")
     if marcar:
-        VISTAS.write_text(json.dumps(vistas, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        temp = VISTAS.with_suffix(".tmp")
+        temp.write_text(json.dumps(vistas, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        os.replace(temp, VISTAS)
 
     por_fonte = {}
     for v in novas:

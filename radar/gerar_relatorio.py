@@ -355,6 +355,8 @@ def gerar_indice():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     RELATORIOS.mkdir(exist_ok=True)
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        sys.exit("Uso: gerar_relatorio.py [dados/AAAA-MM-DD.json | --indice]")
     if len(sys.argv) > 1 and sys.argv[1] != "--indice":
         print(f"Relatório: {gerar(sys.argv[1])}")
     gerar_indice()
