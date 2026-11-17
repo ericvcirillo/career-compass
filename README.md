@@ -1,4 +1,4 @@
-# Career Bible
+# Career Compass
 
 **Your career, told once.** A Claude Code workflow that interviews you about
 everything you've done, shows where you really stand, maps the job market
@@ -47,7 +47,7 @@ included, with nothing made up about you.
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-user>/career-bible.git
+git clone https://github.com/<your-user>/career-compass.git
 ```
 
 Open the folder in Claude Code and type `/comecar`.
