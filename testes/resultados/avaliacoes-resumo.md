@@ -46,3 +46,20 @@ Novos:
 - `analisar_lacunas.py` trata "experiência em liderança" e "condução própria" como estudáveis.
 - Questão jurídica relevante (temporário além da Lei 6.019) não levada a ela: regra jurídica só vale quando ela pergunta.
 - REGRESSÃO do filtro de cidade: com local por extenso o LinkedIn ignora a cidade e o filtro descartava tudo sem aviso. CORRIGIDO depois da rodada 2 (aviso + orientação no config).
+
+## Rodada 3 (kit no commit be97127)
+
+| Persona | Fidel. | Condução | Modo | Leitura | Currículo | Canais | Radar | Candid. | Privac. | Média |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02 Médico | 8 | 8,5 | 9 | 7,5 | 8 | 8 | 7 | 7,5 | 9 | 8,1 (era 7,3) |
+
+Resolvidos: tarefa diária repete a busca na web; objetivo não muda com uma fonte só; régua aplicada ao plano B; LinkedIn coerente; pretensão comparada com o mínimo. Melhoraram: relatório (justificativas próprias, exceção escrita), termos regulados ("board certified" ainda no EN).
+
+Corrigidos depois da rodada 3 (scripts testados com os dados dela):
+- LinkedIn lê até 4 páginas (33 vagas num teste real, antes no máximo 10).
+- Títulos com flexão de gênero ("Médico(a) Auditor(a)") passam no filtro de cargo.
+- Lacunas: só vagas lidas de verdade; descartadas não aparecem em "já alcança"; análise com outro corte não apaga a padrão e aparece no índice.
+- Descartada só pelo título ou local fica sem nota (não inventar); uma tag por coisa (pesquisa clínica x leitura de estudos).
+- Regra única para requisito obrigatório que falta (só lei/registro descarta; o resto fica no máximo em Avaliar).
+- Modelo "campo" (MSL, representante) e sedes regionais no filtro de cidades.
+- Pretensão pensa no pacote; LinkedIn de profissão regulamentada com registro; termos regulados em inglês; conferência cruza arquivos e mensagens prontas; análise mensal com corte 5 quando sobra pouca vaga.

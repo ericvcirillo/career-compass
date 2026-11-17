@@ -4,7 +4,9 @@ O agente grava `relatorios/AAAA-MM-DD.json` neste formato e depois roda
 `python -I -X utf8 gerar_relatorio.py AAAA-MM-DD`, que gera `relatorios/AAAA-MM-DD.html` e
 atualiza `relatorios/index.html`. A análise de lacunas (`analisar_lacunas.py`) lê
 todos os JSONs, então notas e requisitos precisam estar preenchidos em todas as
-vagas avaliadas, inclusive nas descartadas.
+vagas lidas, inclusive nas descartadas. Vaga descartada só pelo título ou pelo
+local, sem ler a descrição: `notas` vazio (`{}`), listas de requisitos vazias e o
+motivo em `motivo_descarte`. Nunca invente nota para preencher.
 
 ```json
 {
@@ -96,12 +98,13 @@ etapa 2 de `perfil.md` encontrou:
 
 - **grupo:** `top3`, `vale`, `avaliar`, `descartada`.
 - **funcao:** `alvo` (cargo-alvo), `adjacente` (cargo próximo ou plano B), `outra`.
-- **modelo:** `remoto`, `hibrido`, `presencial`, `nao-informado`.
+- **modelo:** `remoto`, `hibrido`, `presencial`, `campo` (atuação externa numa região: representante, MSL, vendedor externo, técnico de campo), `nao-informado`.
 - **moeda:** `BRL`, `USD`, `EUR`, `outra`, `nao-informada`.
 - **categoria** (requisitos não atendidos): `idioma`, `tecnica`, `ferramenta`,
   `dominio`, `certificacao`, `formacao`, `senioridade`, `experiencia` (tempo ou
   vivência que não se estuda, como "3 anos liderando equipe"), `gestao`, `local`,
-  `outro`.
+  `outro`. Uma tag por coisa: "conduzir pesquisa clínica" (experiencia) e "ler
+  estudos clínicos" (tecnica, se resolve com curso) são tags diferentes.
 - **fonte:** a do coletor (`gupy`, `linkedin`, ...) ou, para vaga achada nas
   buscas complementares, `web: <site>` (ex.: `web: infojobs`). Vaga da web entra
   no relatório como qualquer outra; se só deu para ler um resumo, isso conta como

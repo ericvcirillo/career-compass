@@ -16,6 +16,11 @@ faça uma versão curta desta etapa (título, Sobre e experiências) e proponha 
 canais que funcionam na área dela.
 
 **Casos especiais:**
+- **Profissão regulamentada:** registro com número no título ou no Sobre (CRM e
+  RQE, CRP, OAB, CREA...). Especialidade e competências que soam como título
+  ("Medicina de urgência", "Psicologia clínica" como especialidade) só com o
+  registro correspondente; experiência numa área vira frase ("atuação em
+  pronto-socorro"), não competência fixada.
 - **Sem LinkedIn:** crie o perfil do zero. Pule o diagnóstico e o backup e vá
   direto para os textos (passo 3), com um passo a passo curto de cadastro.
 - **Sem acesso ao perfil** (esqueceu a senha): ajude a recuperar o acesso pelo

@@ -75,7 +75,9 @@ Crie `vagas/AAAA-MM-empresa-cargo/` (minúsculas, com hífen) com:
   carro), quanto tempo leva e se o horário e a escala servem, antes de
   recomendar. Turno que começa cedo ou termina tarde com deslocamento longo é
   risco a dizer.
-- **Pretensão salarial:** compare com o mínimo da bíblia e com a faixa de
+- **Pretensão salarial:** pense no pacote, não só no salário base (bônus, PLR,
+  carro, previdência, plano de saúde, vale), e diga o que a pesquisa cobriu.
+  Compare com o mínimo da bíblia e com a faixa de
   mercado (duas fontes). Se a pretensão ficar abaixo do mínimo dela ou fora do
   mercado, diga isso.
 - Gere o PDF e faça a conferência do `CLAUDE.md`: texto extraído relido inteiro,

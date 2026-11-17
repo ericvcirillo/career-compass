@@ -30,7 +30,7 @@ CATEGORIAS = {
 }
 FUNCOES = {"alvo": "Cargo-alvo", "adjacente": "Cargo próximo", "outra": "Outra função",
            "pre-venda": "Pré-venda", "pos-venda": "Pós-venda"}
-MODELOS = {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial", "nao-informado": "Modelo não informado"}
+MODELOS = {"remoto": "Remoto", "hibrido": "Híbrido", "presencial": "Presencial", "campo": "Campo ou regional", "nao-informado": "Modelo não informado"}
 
 ESTILO = """
 :root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--muted:#5b6472;--line:#e3e6ea;--soft:#f0f2f5;
@@ -340,7 +340,7 @@ def gerar_indice():
 <td class="num">{(dados.get("contagens") or {}).get("novas", len(vagas))}</td><td class="num">{conta["top3"]}</td>
 <td class="num">{conta["vale"]}</td><td class="num">{conta["avaliar"]}</td><td>{e(destaque)}</td></tr>""")
     lacunas = sorted(RELATORIOS.glob("lacunas-*.html"), reverse=True)
-    lacunas_html = "".join(f'<li><a href="{a.name}">Análise de lacunas de {data_br(a.stem.replace("lacunas-", ""))}</a></li>'
+    lacunas_html = "".join(f'<li><a href="{a.name}">Análise de lacunas de {data_br(a.stem.replace("lacunas-", "")[:10])}{" (corte " + a.stem.split("-q")[1] + ")" if "-q" in a.stem else ""}</a></li>'
                            for a in lacunas) or '<li class="vazio">Ainda não gerada. Rode analisar_lacunas.py.</li>'
     corpo = f"""<header class="topo"><h1>Radar de vagas</h1>
 <p>Um relatório por dia. As notas e os requisitos de cada vaga ficam guardados para a análise de lacunas.</p></header>

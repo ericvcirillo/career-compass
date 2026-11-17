@@ -141,7 +141,9 @@ Mudar. Reveja o modo no fechamento da bíblia e sempre que o objetivo mudar.
   Salário de mercado com pelo menos duas fontes, dizendo quais.
 - **Termos regulados:** título de especialista (médico só com RQE), "engenheiro",
   "advogado", "psicólogo", "contador" e afins só com o registro correspondente.
-  Curso não vira título; na dúvida, pergunte e descreva o curso pelo nome.
+  Curso não vira título; na dúvida, pergunte e descreva o curso pelo nome. Vale
+  em inglês também: "board certified", "specialist" e afins só com o título
+  equivalente, com o número do registro.
 - **Nada que ela não disse:** disponibilidade, escala, horário, nível de
   ferramenta e adjetivos ("seguidos à risca", "excelência") só se ela disse. Se
   a vaga pede algo que ela não confirmou, pergunte antes de responder por ela.
@@ -176,7 +178,10 @@ radar, candidatura), confira:
    ser enviado assim.
 4. **Radar:** cada vaga no grupo que as regras de `radar/perfil.md` mandam; se
    você abriu exceção, escreva o motivo.
-5. **Coerência:** o mesmo cargo, data e objetivo em todos os arquivos.
+5. **Coerência:** o mesmo cargo, data e objetivo em todos os arquivos. Fato
+   novo que ela contou no meio (uma experiência confirmada, um requisito que ela
+   tem) atualiza todos: bíblia, JSON do radar, candidatura. Mensagens prontas
+   (nota de conexão, post, carta) também passam pela conferência de fatos.
 
 Se o ambiente permitir subagentes, peça essa conferência a um revisor com
 contexto limpo, que lê só os arquivos e a bíblia.

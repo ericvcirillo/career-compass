@@ -138,8 +138,11 @@ perder tempo com vaga ruim.
 **Etapa 1, triagem ampla.** Leia a descrição inteira de cada vaga (o coletor guarda
 até 12 mil caracteres; os requisitos costumam vir no fim). Descarte só com motivo
 concreto lido na vaga (outra área, local que não serve, nível muito acima ou
-abaixo, requisito obrigatório que ela não tem). Na dúvida, a vaga vai para a etapa
-2: é melhor verificar uma a mais do que perder uma boa.
+abaixo, requisito que a lei ou a profissão exige e ela não tem, como registro
+de classe ou formação obrigatória). Outro requisito obrigatório que ela não tem
+não descarta: entra com o desconto da Nota 2 e a vaga fica no máximo em Avaliar.
+Na dúvida, a vaga vai para a etapa 2: é melhor verificar uma a mais do que perder
+uma boa.
 
 **Etapa 2, verificação.** Toda vaga que for para Top 3, Valem a pena ou Avaliar
 passa por esta lista antes de entrar no relatório:

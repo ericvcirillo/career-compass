@@ -143,6 +143,7 @@ def texto_puro(conteudo):
 
 def cargo_aceito(cargo):
     titulo = sem_acento(html.unescape(cargo or ""))
+    titulo = re.sub(r"\((?:a|o|as|os|e|es)\)|/(?:a|as)\b", "", titulo)  # "medico(a) auditor(a)" -> "medico auditor"
     if not CARGO_SIM or not CARGO_SIM.search(titulo):
         return False
     return not (CARGO_NAO and CARGO_NAO.search(titulo))
@@ -262,6 +263,7 @@ def gupy(termo):
 # ---------- LinkedIn (busca pública, sem login) ----------
 
 JANELA_LINKEDIN_DIAS = 2
+PAGINAS_LINKEDIN = 4  # até 40 vagas por termo e modo
 AVISO_JANELA = DADOS / "proxima_janela_linkedin"
 
 
@@ -273,10 +275,21 @@ def linkedin(termo, modo):
             filtros[chave] = modo[chave]
     obs = f"fonte: LinkedIn, {modo.get('nome', modo.get('location', ''))}"
     remoto = set(str(modo.get("f_WT", "")).replace(" ", "").split(",")) == {"2"}
-    pagina = baixar_texto("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
-                          + urllib.parse.urlencode(filtros))
+    cartoes = []
+    for n in range(PAGINAS_LINKEDIN):
+        try:
+            pagina = baixar_texto("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
+                                  + urllib.parse.urlencode({**filtros, "start": n * 10}))
+        except urllib.error.HTTPError as erro:
+            if n and erro.code == 400:  # passou do fim dos resultados
+                break
+            raise
+        novos = pagina.split("<li>")[1:]
+        cartoes += novos
+        if len(novos) < 10:
+            break
     saida, fora_da_regiao = [], 0
-    for cartao in pagina.split("<li>")[1:]:
+    for cartao in cartoes:
         id_ = re.search(r"jobPosting:(\d+)", cartao)
         cargo = re.search(r'base-search-card__title">\s*(.*?)\s*</h3>', cartao, re.S)
         empresa = re.search(r'base-search-card__subtitle">.*?>\s*(.*?)\s*</a>', cartao, re.S)

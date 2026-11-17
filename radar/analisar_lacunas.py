@@ -59,7 +59,8 @@ def analisar(vagas, qualidade_min):
     # A mesma vaga pode reaparecer em dias diferentes: conta uma vez, a mais recente.
     unicas = {}
     for v in vagas:
-        unicas[chave_vaga(v)] = v
+        if v.get("requisitos_atende") or v.get("requisitos_nao_atende"):  # só vaga lida de verdade
+            unicas[chave_vaga(v)] = v
     boas = [v for v in unicas.values() if float((v.get("notas") or {}).get("qualidade") or 0) >= qualidade_min]
     if not boas and unicas:
         # Mercado que paga abaixo do mínimo ou pessoa autônoma: nenhuma vaga chega ao corte.
@@ -89,7 +90,8 @@ def analisar(vagas, qualidade_min):
     por_categoria = defaultdict(int)
     for tag, item in por_tag.items():
         por_categoria[item["categoria"]] += item["obrigatorio"]
-    sem_lacuna = [v for v in boas if not any(l.get("obrigatorio") for l in lacunas_de(v))]
+    sem_lacuna = [v for v in boas if v.get("grupo") not in ("descartada", "descartadas")
+                  and not any(l.get("obrigatorio") for l in lacunas_de(v))]
     return boas, ranking, sorted(por_categoria.items(), key=lambda kv: -kv[1]), sem_lacuna
 
 
@@ -148,7 +150,8 @@ def gerar_html(boas, ranking, categorias, sem_lacuna, datas, qualidade_min):
     indice = """<h2>Nesta página</h2><ol><li><a href="#destravam">O que destravaria mais vagas</a></li>
 <li><a href="#ranking">O que mais falta</a></li><li><a href="#estruturais">Bloqueios estruturais</a></li><li><a href="#categorias">Por categoria</a></li>
 <li><a href="#acessiveis">Vagas que você já alcança</a></li></ol><a class="volta" href="index.html">Todos os relatórios</a>"""
-    saida = RELATORIOS / f"lacunas-{hoje}.html"
+    sufixo = "" if qualidade_min == 7 else f"-q{g.fmt(qualidade_min)}"
+    saida = RELATORIOS / f"lacunas-{hoje}{sufixo}.html"
     saida.write_text(g.pagina("Análise de lacunas", corpo, indice), encoding="utf-8")
     g.gerar_indice()
     return saida

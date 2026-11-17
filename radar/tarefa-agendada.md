@@ -38,11 +38,13 @@ e o radar fica em radar/ dentro dela. Trabalhe só dentro dessa pasta.
    passa pela lista de verificação de perfil.md antes de entrar no relatório.
 
 5. Grave radar/relatorios/AAAA-MM-DD.json no formato de formato.md, com notas e
-   requisitos em todas as vagas, inclusive nas descartadas.
+   requisitos em todas as vagas lidas, inclusive nas descartadas (descartada só
+   pelo título ou local: notas vazias, sem inventar).
 
 6. Rode: python -I -X utf8 gerar_relatorio.py AAAA-MM-DD
    No dia 1 de cada mês, rode também: python -I -X utf8 analisar_lacunas.py --dias 30 --qualidade 7
-   (se ela mira caminhos diferentes, uma análise por caminho)
+   (se ela mira caminhos diferentes, uma análise por caminho; se a análise usar
+   menos de 10 vagas, rode também com --qualidade 5 e diga isso na mensagem)
 
 7. Acrescente uma linha na tabela "Relatórios" de radar/README.md.
 

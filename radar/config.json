@@ -10,7 +10,7 @@
   },
 
   "local": {
-    "_leia": "aceita_remoto: vagas remotas no Brasil. presencial_em: cidades aceitas para vaga presencial ou híbrida, uma por uma (vazio = qualquer lugar). O filtro olha a cidade: \"sao paulo\" aceita a capital, não o estado. aceitos e recusados valem para fontes com local em texto livre (empresas e agregadores). Não ponha 'remoto' ou 'remote' em aceitos: local só 'Remote' já é tratado e conferido na triagem. Se ligar os agregadores internacionais, acrescente em aceitos: worldwide, anywhere, global, americas.",
+    "_leia": "aceita_remoto: vagas remotas no Brasil. presencial_em: cidades aceitas para vaga presencial ou híbrida, uma por uma (vazio = qualquer lugar). Trabalho de campo ou regional (MSL, representante, vendedor externo) costuma anunciar só a cidade-sede da região: inclua essas sedes e a triagem confere a área de atuação na descrição. O filtro olha a cidade: \"sao paulo\" aceita a capital, não o estado. aceitos e recusados valem para fontes com local em texto livre (empresas e agregadores). Não ponha 'remoto' ou 'remote' em aceitos: local só 'Remote' já é tratado e conferido na triagem. Se ligar os agregadores internacionais, acrescente em aceitos: worldwide, anywhere, global, americas.",
     "aceita_remoto": true,
     "presencial_em": ["sao paulo", "osasco", "barueri", "guarulhos", "santo andre", "sao bernardo do campo", "sao caetano do sul"],
     "aceitos": ["brasil", "brazil", "sao paulo", "latam", "latin america", "south america"],
