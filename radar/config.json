@@ -1,0 +1,55 @@
+{
+  "configurado": false,
+  "_leia": "EXEMPLO de uma pessoa fictícia (analista financeiro em São Paulo). A etapa 4 (/radar) substitui tudo com base na bíblia e muda 'configurado' para true. A comparação ignora acentos e maiúsculas. Termo que começa com 're:' é expressão regular (escreva sem acento).",
+  "nome": "[Nome]",
+
+  "cargos": {
+    "_leia": "incluir: nomes de cargo que interessam, em português e inglês. excluir: o que derruba a vaga mesmo tendo um termo de incluir (nível, área errada).",
+    "incluir": ["analista financeiro", "analista de fp&a", "fp&a", "analista de controladoria", "controller", "analista de planejamento financeiro", "financial analyst", "fp&a analyst"],
+    "excluir": ["estagio", "estagiario", "jovem aprendiz", "trainee", "auxiliar", "diretor", "director", "head", "vp", "vendedor", "comercial"]
+  },
+
+  "local": {
+    "_leia": "aceita_remoto: vagas remotas no Brasil. presencial_em: cidades aceitas para vaga presencial ou híbrida, uma por uma (vazio = qualquer lugar). O filtro olha a cidade: \"sao paulo\" aceita a capital, não o estado. aceitos e recusados valem para fontes com local em texto livre (empresas e agregadores). Não ponha 'remoto' ou 'remote' em aceitos: local só 'Remote' já é tratado e conferido na triagem. Se ligar os agregadores internacionais, acrescente em aceitos: worldwide, anywhere, global, americas.",
+    "aceita_remoto": true,
+    "presencial_em": ["sao paulo", "osasco", "barueri", "guarulhos", "santo andre", "sao bernardo do campo", "sao caetano do sul"],
+    "aceitos": ["brasil", "brazil", "sao paulo", "latam", "latin america", "south america"],
+    "recusados": ["united states", "usa", "us only", "canada", "north america", "europe", "emea", "apac", "india", "mexico", "argentina", "colombia", "chile", "peru", "portugal", "spain", "uk", "united kingdom", "germany", "france"],
+    "pais": ["brasil", "brazil"]
+  },
+
+  "gupy": {
+    "_leia": "Portal público da Gupy. janela_dias: ignora vagas publicadas há mais tempo que isso.",
+    "ativo": true,
+    "termos": ["analista financeiro", "fp&a", "controladoria", "planejamento financeiro"],
+    "janela_dias": 15
+  },
+
+  "linkedin": {
+    "_leia": "Busca pública, sem login. f_WT: 1 presencial, 2 remoto, 3 híbrido (pode combinar, ex.: '1,3'). distance em milhas, opcional. janela_dias: 2 no dia a dia; para uma rodada larga use --janela-linkedin 30.",
+    "ativo": true,
+    "termos": ["analista financeiro", "fp&a", "controller", "analista de controladoria", "financial analyst"],
+    "modos": [
+      {"nome": "remoto no Brasil", "location": "Brazil", "f_WT": "2"},
+      {"nome": "presencial ou híbrido em São Paulo", "location": "São Paulo, Brazil", "f_WT": "1,3", "distance": "25"}
+    ],
+    "janela_dias": 2
+  },
+
+  "agregadores": {
+    "_leia": "Vagas remotas internacionais (em inglês, muitas em dólar). Ligue só se a pessoa mira esse tipo de vaga.",
+    "termos": ["financial analyst", "fp&a analyst"],
+    "pais_himalayas": "Brazil",
+    "himalayas": false,
+    "remotive": false,
+    "getonboard": false,
+    "weworkremotely": false,
+    "remoteok": false
+  },
+
+  "_empresas": "Empresas-alvo que publicam vagas em Greenhouse, Lever ou Ashby. O token está no link da página de vagas: boards.greenhouse.io/<token>, jobs.lever.co/<token>, jobs.ashbyhq.com/<token>. Formato: {\"nome\": \"Empresa\", \"ats\": \"greenhouse\", \"token\": \"empresa\", \"grupo\": \"alvo\"}. aceitar_todos_locais: true para agências que só publicam vagas da região.",
+  "empresas": [],
+
+  "_sinais_extras": "Sinais que o coletor marca em cada vaga para ajudar a triagem. Formato: {\"nome\": \"expressão regular\"}. Ex.: {\"excel_avancado\": \"excel avan[cç]ado\", \"sap\": \"\\\\bsap\\\\b\"}",
+  "sinais_extras": {}
+}

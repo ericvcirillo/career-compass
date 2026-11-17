@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{NOME}}, Bíblia de carreira</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 17mm;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: #1a1a1a;
+        font-size: 10pt;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        position: relative;
+        min-height: 261mm;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .gray {
+        color: #6b6b6b;
+      }
+      .light {
+        color: #9a9a9a;
+      }
+
+      /* Eyebrow "P A R T E 01" */
+      .eyebrow {
+        font-size: 8pt;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #9a9a9a;
+      }
+      .label {
+        font-size: 8pt;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: #9a9a9a;
+        margin: 22px 0 9px;
+      }
+      h1.part {
+        font-size: 30pt;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.02;
+        color: #0a0a0a;
+        margin-top: 8px;
+      }
+      .subtitle {
+        font-size: 11pt;
+        color: #8a8a8a;
+        margin-top: 4px;
+      }
+      .ghost {
+        position: absolute;
+        top: -10mm;
+        right: 0;
+        font-size: 150pt;
+        font-weight: 800;
+        line-height: 1;
+        color: #f0f0f0;
+        z-index: -1;
+        letter-spacing: -0.03em;
+      }
+      hr.thin {
+        border: none;
+        border-top: 1px solid #e6e6e6;
+        margin: 16px 0;
+      }
+
+      p.body {
+        margin-bottom: 9px;
+        text-align: justify;
+        color: #2a2a2a;
+      }
+      .quote {
+        font-style: italic;
+        color: #555;
+        border-top: 1px solid #e6e6e6;
+        border-bottom: 1px solid #e6e6e6;
+        padding: 14px 0;
+        margin: 16px 0;
+      }
+      strong {
+        color: #0a0a0a;
+      }
+
+      ul {
+        list-style: none;
+        margin: 6px 0;
+      }
+      ul li {
+        position: relative;
+        padding-left: 16px;
+        margin-bottom: 6px;
+        color: #2a2a2a;
+      }
+      ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 4px;
+        height: 4px;
+        background: #b5b5b5;
+      }
+
+      /* Tabela label / valor */
+      .tbl .line {
+        display: flex;
+        gap: 20px;
+        padding: 9px 0;
+        border-top: 1px solid #eee;
+      }
+      .tbl .k {
+        flex: 0 0 165px;
+        font-size: 7.5pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #9a9a9a;
+        padding-top: 2px;
+      }
+      .tbl .v {
+        flex: 1;
+        color: #333;
+      }
+
+      /* Capa */
+      .cover-name {
+        font-size: 46pt;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        color: #0a0a0a;
+      }
+      .cover-role {
+        font-size: 9.5pt;
+        letter-spacing: 0.02em;
+        color: #555;
+        margin-top: 10px;
+      }
+      .cover-rule {
+        border: none;
+        border-top: 1px solid #111;
+        margin: 16px 0 28px;
+      }
+      .cover-stats {
+        display: flex;
+        gap: 0;
+        border: 1px solid #e6e6e6;
+        margin: 22px 0;
+      }
+      .cover-stats .cell {
+        flex: 1;
+        padding: 18px 14px;
+        text-align: center;
+        border-left: 1px solid #e6e6e6;
+      }
+      .cover-stats .cell:first-child {
+        border-left: none;
+      }
+      .cover-stats .num {
+        font-size: 22pt;
+        font-weight: 800;
+        color: #0a0a0a;
+        letter-spacing: -0.02em;
+      }
+      .cover-stats .cap {
+        font-size: 7.5pt;
+        color: #8a8a8a;
+        margin-top: 6px;
+      }
+      .toc .row {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        padding: 9px 0;
+        border-top: 1px solid #eee;
+      }
+      .toc .n {
+        font-weight: 800;
+        color: #0a0a0a;
+        flex: 0 0 26px;
+      }
+      .toc .t {
+        font-weight: 700;
+        color: #0a0a0a;
+      }
+      .toc .d {
+        color: #9a9a9a;
+      }
+      .cover-foot {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        font-size: 8pt;
+        letter-spacing: 0.1em;
+        color: #b0b0b0;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      MODELO VISUAL DA BÍBLIA (opcional)
+      A fonte de verdade é biblia/biblia.md. Este HTML é a versão bonita para ler ou imprimir.
+      Troque os {{ }} pelo conteúdo da bíblia e apague os comentários. Uma <section class="page"> por parte.
+    -->
+    <!-- CAPA -->
+    <section class="page">
+      <div class="cover-name">{{NOME}}</div>
+      <div class="cover-role">{{CARGO}} &middot; {{ÁREA}} &middot; {{ÁREA}}</div>
+      <hr class="cover-rule" />
+      <div style="font-size: 15pt; font-weight: 700; color: #0a0a0a">Bíblia de carreira</div>
+      <p class="gray" style="margin-top: 6px">Documento de referência para posicionamento profissional, currículo e presença digital.</p>
+      <!-- 3 a 5 números-chave confirmados -->
+      <div class="cover-stats">
+        <div class="cell"><div class="num">{{N}}</div><div class="cap">{{legenda}}</div></div>
+        <div class="cell"><div class="num">{{N}}</div><div class="cap">{{legenda}}</div></div>
+        <div class="cell"><div class="num">{{N}}</div><div class="cap">{{legenda}}</div></div>
+      </div>
+      <div class="label">Conteúdo</div>
+      <div class="toc">
+        <div class="row"><span class="n">01</span><span class="t">Identidade Profissional</span><span class="d">Perfil e competências centrais</span></div>
+        <div class="row"><span class="n">02</span><span class="t">Trajetória</span><span class="d">{{Empresas}}</span></div>
+        <div class="row"><span class="n">03</span><span class="t">{{Case principal}}</span><span class="d">O projeto mais significativo da carreira</span></div>
+        <div class="row"><span class="n">04</span><span class="t">Forma de Trabalhar</span><span class="d">Como pensa, decide e entrega</span></div>
+        <div class="row"><span class="n">05</span><span class="t">Banco de Dados</span><span class="d">Números, competências e palavras-chave</span></div>
+        <div class="row"><span class="n">06</span><span class="t">Objetivos</span><span class="d">Posicionamento e posições de interesse</span></div>
+      </div>
+      <div class="cover-foot">{{Cidade}}, Brasil &middot; {{Ano}} &middot; Confidencial</div>
+    </section>
+
+    <!-- PARTE 01 -->
+    <section class="page">
+      <span class="ghost">01</span>
+      <div class="eyebrow">Parte 01</div>
+      <h1 class="part">Identidade Profissional</h1>
+      <div class="subtitle">Perfil e competências centrais</div>
+      <hr class="thin" />
+      <p class="body">{{Resumo em terceira pessoa, parágrafo 1.}}</p>
+      <p class="body">{{Parágrafo 2.}}</p>
+      <!-- OPCIONAL: uma frase dela que resume como pensa o trabalho. -->
+      <p class="quote">"{{frase}}"</p>
+      <div class="label">Perfil em {{três ou quatro}} pilares</div>
+      <ul>
+        <li>{{pilar}}</li>
+        <li>{{pilar}}</li>
+        <li>{{pilar}}</li>
+      </ul>
+      <div class="label">Leitura da carreira</div>
+      <!-- Da parte 1 da bíblia: padrões, nível real, competências transferíveis, ângulos fortes, lacunas. Cada ponto com a evidência. -->
+      <div class="tbl">
+        <div class="line"><div class="k">{{Padrões}}</div><div class="v">{{Leitura e evidência.}}</div></div>
+        <div class="line"><div class="k">{{Nível real}}</div><div class="v">{{Leitura e evidência.}}</div></div>
+      </div>
+      <div class="label">Competências centrais</div>
+      <div class="tbl">
+        <div class="line"><div class="k">{{Competência}}</div><div class="v">{{Evidência na trajetória.}}</div></div>
+        <div class="line"><div class="k">{{Competência}}</div><div class="v">{{Evidência na trajetória.}}</div></div>
+      </div>
+    </section>
+
+    <!-- PARTE 02 -->
+    <section class="page">
+      <span class="ghost">02</span>
+      <div class="eyebrow">Parte 02</div>
+      <h1 class="part">Trajetória Profissional</h1>
+      <div class="subtitle">{{Uma linha que resume o caminho}}</div>
+      <hr class="thin" />
+      <!-- Um bloco por empresa, da mais antiga para a mais recente (narrativa), ou ao contrário, como preferir. -->
+      <div class="label">{{EMPRESA}}</div>
+      <div style="display:flex;justify-content:space-between"><strong>{{Cargo ou cargos}}</strong><span class="light">{{Mmm/AAAA}} - {{Mmm/AAAA}}</span></div>
+      <p class="body" style="margin-top:6px">{{O que a empresa faz, o contexto do cargo e o que ela construiu ali.}}</p>
+      <ul>
+        <li>{{Entrega ou competência desenvolvida}}</li>
+        <li>{{Entrega ou competência desenvolvida}}</li>
+      </ul>
+      <hr class="thin" />
+      <div class="label">{{EMPRESA}}</div>
+      <div style="display:flex;justify-content:space-between"><strong>{{Cargo}}</strong><span class="light">{{Mmm/AAAA}} - {{Mmm/AAAA}}</span></div>
+      <p class="body" style="margin-top:6px">{{Contexto.}}</p>
+      <ul>
+        <li>{{Entrega}}</li>
+      </ul>
+    </section>
+
+    <!-- PARTE 03 -->
+    <section class="page">
+      <span class="ghost">03</span>
+      <div class="eyebrow">Parte 03</div>
+      <h1 class="part">{{Case principal}}</h1>
+      <div class="subtitle">O projeto mais significativo da carreira</div>
+      <hr class="thin" />
+      <p class="body">{{O que é o projeto ou a conquista e por que importa.}}</p>
+      <div class="label">O contexto</div>
+      <p class="body">{{Situação e problema.}}</p>
+      <div class="label">O que foi feito</div>
+      <ul>
+        <li>{{Ação}}</li>
+        <li>{{Ação}}</li>
+      </ul>
+      <div class="label">Resultado</div>
+      <div class="tbl">
+        <div class="line"><div class="k">{{Indicador}}</div><div class="v">{{Valor ou efeito}}</div></div>
+      </div>
+    </section>
+
+    <!-- PARTE 04 -->
+    <section class="page">
+      <span class="ghost">04</span>
+      <div class="eyebrow">Parte 04</div>
+      <h1 class="part">Forma de Trabalhar e Diferenciais</h1>
+      <div class="subtitle">Como pensa, decide e entrega</div>
+      <hr class="thin" />
+      <div class="label">Perfil de atuação</div>
+      <div class="tbl">
+        <div class="line"><div class="k">Problemas que gosta de resolver</div><div class="v">{{texto}}</div></div>
+        <div class="line"><div class="k">Relação com as pessoas</div><div class="v">{{texto}}</div></div>
+        <div class="line"><div class="k">Comunicação</div><div class="v">{{texto}}</div></div>
+        <div class="line"><div class="k">{{Outro traço}}</div><div class="v">{{texto}}</div></div>
+      </div>
+      <div class="label">Principais diferenciais</div>
+      <ul>
+        <li>{{diferencial}}</li>
+        <li>{{diferencial}}</li>
+      </ul>
+    </section>
+
+    <!-- PARTE 05 -->
+    <section class="page">
+      <span class="ghost">05</span>
+      <div class="eyebrow">Parte 05</div>
+      <h1 class="part">Banco de Dados da Carreira</h1>
+      <div class="subtitle">Números, competências e palavras-chave</div>
+      <hr class="thin" />
+      <div class="label">Números-chave</div>
+      <ul>
+        <li>{{número com contexto}}</li>
+      </ul>
+      <div class="label">Competências técnicas</div>
+      <div class="tbl">
+        <div class="line"><div class="k">{{Categoria}}</div><div class="v">{{item}} &middot; {{item}}</div></div>
+        <div class="line"><div class="k">Ferramentas</div><div class="v">{{item}} &middot; {{item}}</div></div>
+        <div class="line"><div class="k">Idiomas</div><div class="v">Português, nativo &middot; {{outro idioma, nível real}}</div></div>
+      </div>
+      <div class="label">Formação e certificações</div>
+      <ul>
+        <li>{{Curso, instituição, ano}}</li>
+      </ul>
+      <div class="label">Conquistas relevantes</div>
+      <ul>
+        <li>{{conquista}}</li>
+      </ul>
+      <div class="label">Palavras-chave do mercado</div>
+      <p class="body gray">{{termos em português}} &middot; {{terms in English}}</p>
+    </section>
+
+    <!-- PARTE 06 -->
+    <section class="page">
+      <span class="ghost">06</span>
+      <div class="eyebrow">Parte 06</div>
+      <h1 class="part">Objetivos Profissionais</h1>
+      <div class="subtitle">Posicionamento e posições de interesse</div>
+      <hr class="thin" />
+      <!-- CONFIDENCIAL: esta parte nunca vai para currículo, LinkedIn ou site. Sem salário aqui se o PDF for circular. -->
+      <p class="body">{{Momento atual e para onde quer ir, em um parágrafo.}}</p>
+      <div class="label">Posições de interesse</div>
+      <ul>
+        <li>{{cargo}}</li>
+        <li>{{cargo}}</li>
+      </ul>
+      <div class="label">O que busca</div>
+      <div class="tbl">
+        <div class="line"><div class="k">Setores</div><div class="v">{{texto}}</div></div>
+        <div class="line"><div class="k">Modelo e local</div><div class="v">{{texto}}</div></div>
+        <div class="line"><div class="k">Ambiente</div><div class="v">{{texto}}</div></div>
+      </div>
+    </section>
+  </body>
+</html>

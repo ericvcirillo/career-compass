@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar de vagas</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--muted:#5b6472;--line:#e3e6ea;--soft:#f0f2f5;
+--accent:#2357c6;--ok:#16794a;--ok-bg:#e7f5ee;--no:#b3261e;--no-bg:#fbeceb;--warn:#8a5a00;--warn-bg:#fdf3dc;
+--top:#2357c6;--vale:#16794a;--avaliar:#8a5a00;--descartada:#6b7280;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1216;--card:#171b21;--ink:#e8eaed;
+--muted:#9aa3ae;--line:#2a3039;--soft:#1e232a;--accent:#7aa2ff;--ok:#5fd39a;--ok-bg:#15291f;--no:#ff8a80;
+--no-bg:#2c1716;--warn:#f2c35b;--warn-bg:#2b2412;--top:#7aa2ff;--vale:#5fd39a;--avaliar:#f2c35b;
+--descartada:#9aa3ae;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:230px 1fr;gap:32px}
+nav.indice{position:sticky;top:16px;align-self:start}
+nav.indice h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.indice ol{list-style:none;margin:0;padding:0}
+nav.indice a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;
+text-decoration:none;color:var(--ink)}
+nav.indice a:hover{background:var(--soft)}
+nav.indice .n{color:var(--muted);font-variant-numeric:tabular-nums}
+nav.indice ol ol a{padding-left:22px;font-size:13px;color:var(--muted)}
+.volta{display:inline-block;margin-top:16px;font-size:13px}
+header.topo h1{font-size:28px;margin:0 0 4px}
+header.topo p{margin:0;color:var(--muted)}
+.contadores{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.contador{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.contador b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.contador span{font-size:12px;color:var(--muted)}
+section{margin-top:40px}
+section>h2{font-size:21px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+section>h2 .bola{width:10px;height:10px;border-radius:50%}
+section>.sub{color:var(--muted);margin:0 0 16px}
+.resumo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.resumo p{margin:0 0 10px}.resumo p:last-child{margin:0}
+.vaga{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cor);border-radius:14px;
+padding:18px 20px;margin-bottom:16px}
+.vaga h3{margin:0;font-size:18px}.vaga h3 small{color:var(--muted);font-weight:500}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.selo{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.selo.forte{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.selo.alerta{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.notas{display:flex;gap:6px;align-items:stretch}
+.nota{text-align:center;background:var(--soft);border-radius:10px;padding:6px 10px;min-width:62px}
+.nota b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.nota span{font-size:11px;color:var(--muted)}
+.nota.total{background:var(--cor);color:#fff}.nota.total span{color:rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nota.total{color:#0f1216}
+:root:not([data-theme=light]) .nota.total span{color:rgba(15,18,22,.75)}}
+dl.info{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:16px 0 0}
+dl.info dt{color:var(--muted);font-size:13px}dl.info dd{margin:0}
+.reqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.req{border-radius:12px;padding:12px 14px}
+.req h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.req ul{margin:0;padding-left:18px}.req li{margin:3px 0}
+.req.sim{background:var(--ok-bg)}.req.sim h4{color:var(--ok)}
+.req.nao{background:var(--no-bg)}.req.nao h4{color:var(--no)}
+.verif{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.verif h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.verif ul{margin:0;padding:0;list-style:none}.verif li{margin:5px 0;display:flex;gap:8px;align-items:baseline}
+.st{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.st.ok{background:var(--ok-bg);color:var(--ok)}.st.alerta{background:var(--warn-bg);color:var(--warn)}
+.st.bloqueio{background:var(--no-bg);color:var(--no)}.st.neutro{background:var(--soft);color:var(--muted)}
+.req .tag{font-size:11px;color:var(--muted);white-space:nowrap}
+.req .obr{font-size:11px;font-weight:600;color:var(--no)}
+.justif{margin-top:12px;font-size:13px;color:var(--muted)}
+.justif summary{cursor:pointer}
+.justif p{margin:6px 0}
+.botao{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:9px;background:var(--accent);
+color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .botao{color:#0f1216}}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.lista-obs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px 14px 36px}
+.lista-obs li{margin:6px 0}
+.vazio{color:var(--muted);font-style:italic}
+.rodape{margin-top:48px;font-size:12px;color:var(--muted)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:12px}nav.indice{position:static}
+dl.info{grid-template-columns:1fr}dl.info dt{margin-top:6px}.reqs{grid-template-columns:1fr}
+.tabela{overflow-x:auto}}
+</style></head>
+<body><div class="wrap"><nav class="indice"><h2>Radar</h2><ol><li><a href="#relatorios">Relatórios</a></li><li><a href="#lacunas">Análise de lacunas</a></li></ol></nav><main><header class="topo"><h1>Radar de vagas</h1>
+<p>Um relatório por dia. As notas e os requisitos de cada vaga ficam guardados para a análise de lacunas.</p></header>
+<section id="relatorios"><h2>Relatórios</h2><div class="tabela"><table><thead><tr><th>Data</th><th>Novas</th>
+<th>Top 3</th><th>Valem a pena</th><th>Avaliar</th><th>Destaques</th></tr></thead>
+<tbody><tr><td colspan="6" class="vazio">Nenhum relatório ainda.</td></tr></tbody></table></div></section>
+<section id="lacunas"><h2>Análise de lacunas</h2><ul class="lista-obs"><li class="vazio">Ainda não gerada. Rode analisar_lacunas.py.</li></ul></section></main></div></body></html>

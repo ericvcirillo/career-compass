@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{NOME}}, Currículo</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 15mm;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: #1a1a1a;
+        font-size: 10pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ink {
+        color: #0a0a0a;
+      }
+      .gray {
+        color: #6b6b6b;
+      }
+      .light {
+        color: #8a8a8a;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      h1 {
+        font-size: 26pt; /* nome longo: diminua até caber em uma linha */
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: #0a0a0a;
+      }
+      .role {
+        margin-top: 6px;
+        font-size: 8.5pt;
+        letter-spacing: 0.02em;
+        color: #555;
+      }
+      .contact {
+        text-align: right;
+        font-size: 8.5pt;
+        line-height: 1.7;
+        color: #555;
+        max-width: 46%;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #111;
+        margin: 10px 0 16px;
+      }
+      hr.thin {
+        border-top: 1px solid #e2e2e2;
+        margin: 0 0 12px;
+      }
+
+      /* Section label, "R E S U M O" */
+      .label {
+        break-after: avoid; /* título de seção não fica sozinho no pé da página */
+        font-size: 8pt;
+        font-weight: 600;
+        letter-spacing: 0.1em; /* mais que isso e o texto extraído do PDF vira "R E S U M O" */
+        text-transform: uppercase;
+        color: #9a9a9a;
+        margin: 18px 0 8px;
+      }
+      section:first-of-type .label {
+        margin-top: 4px;
+      }
+
+      p.body {
+        margin-bottom: 7px;
+        text-align: justify;
+      }
+      strong {
+        color: #0a0a0a;
+        font-weight: 700;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .org {
+        font-size: 11pt;
+        font-weight: 700;
+        color: #0a0a0a;
+      }
+      .org .note {
+        font-size: 8.5pt;
+        font-weight: 400;
+        color: #8a8a8a;
+      }
+      .meta {
+        font-size: 8.5pt;
+        color: #8a8a8a;
+        white-space: nowrap;
+      }
+      .subrole {
+        font-size: 9pt;
+        color: #555;
+        margin: 1px 0 6px;
+      }
+      .stack {
+        font-size: 8.5pt;
+        color: #777;
+      }
+
+      ul {
+        list-style: none;
+        margin: 4px 0 2px;
+      }
+      ul li {
+        padding-left: 14px;
+        text-indent: -14px;
+        margin-bottom: 4px;
+      }
+      ul li::before {
+        /* sem position: elemento posicionado sai do fluxo e o texto extraído do PDF fica fora de ordem */
+        content: "•"; /* bolinha: travessão é contra as regras de escrita */
+        display: inline-block;
+        width: 14px;
+        text-indent: 0;
+        color: #9a9a9a;
+      }
+      .block {
+        margin-bottom: 12px;
+        break-inside: avoid; /* emprego não se parte entre páginas */
+      }
+
+      /* Competencias table */
+      .skills div.line {
+        display: flex;
+        gap: 16px;
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .skills .k {
+        flex: 0 0 130px;
+        font-size: 7.5pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #9a9a9a;
+        padding-top: 1px;
+      }
+      .skills .v {
+        flex: 1;
+        color: #333;
+      }
+
+      .edu .row {
+        padding: 4px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .edu .course {
+        font-weight: 700;
+        color: #0a0a0a;
+      }
+    </style>
+  </head>
+  <!--
+    MODELO DE CURRÍCULO
+    - Troque tudo que está entre {{ }} pelo conteúdo da bíblia e apague estes comentários.
+    - Mantenha o CSS: A4, tipografia preto e cinza, seções espaçadas.
+    - Seções opcionais estão marcadas. Remova a seção inteira se não houver conteúdo.
+    - Uma página até uns 5 anos de experiência, duas para mais. Nunca três.
+    - Sem CPF, RG, endereço completo, foto, idade ou estado civil.
+  -->
+  <body>
+    <header>
+      <div>
+        <h1>{{NOME}}</h1>
+        <!-- Registro de classe, se a área usa (ex.: COREN-SP 123456). Senão, apague esta linha. -->
+        <div class="role">{{REGISTRO (opcional)}}</div>
+        <!-- Cargo-alvo e 2 ou 3 áreas fortes, separados por &middot; -->
+        <div class="role">{{CARGO-ALVO}} &middot; {{ÁREA FORTE 1}} &middot; {{ÁREA FORTE 2}}</div>
+      </div>
+      <div class="contact">
+        {{CIDADE}}, {{UF}}{{ &middot; Inglês Fluente (só se for verdade e relevante)}}<br />
+        {{TELEFONE}} &middot; {{EMAIL}}<br />
+        {{linkedin.com/in/usuario}}{{ &middot; site ou portfólio (opcional)}}
+      </div>
+    </header>
+    <hr />
+
+    <!-- Ordem das seções: na maioria das áreas, Resumo, Experiência, Competências, Formação.
+         Carreira acadêmica e docência: Formação logo depois do Resumo, e seções de Publicações e Docência.
+         Mudança de área: Projetos ou Portfólio podem vir antes da Experiência. -->
+    <section>
+      <div class="label">Resumo</div>
+      <!-- 3 a 5 linhas: quem é, o que entrega, o diferencial, 1 ou 2 números da bíblia. -->
+      <p class="body">{{RESUMO}}</p>
+    </section>
+
+    <section>
+      <div class="label">Experiência</div>
+
+      <!-- Um .block por emprego, do mais recente ao mais antigo. -->
+      <div class="block">
+        <div class="row">
+          <!-- Nota opcional ao lado da empresa: (adquirida pela X), (multinacional do setor Y) -->
+          <div class="org">{{EMPRESA}} <span class="note">{{(nota opcional)}}</span></div>
+          <div class="meta">{{Mmm/AAAA}} - {{Mmm/AAAA ou Atual}}</div>
+        </div>
+        <div class="subrole">{{CARGO}} &middot; {{ÁREA OU MODELO (opcional)}}</div>
+        <ul>
+          <!-- 3 a 6 bullets nos empregos recentes, 2 ou 3 nos antigos. O mais forte para o cargo-alvo primeiro. -->
+          <li>{{O que fez e o resultado.}}</li>
+          <li>{{O que fez e o resultado.}}</li>
+          <li>{{O que fez e o resultado.}}</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <div class="row">
+          <div class="org">{{EMPRESA}}</div>
+          <div class="meta">{{Mmm/AAAA}} - {{Mmm/AAAA}}</div>
+        </div>
+        <!-- Promoções na mesma empresa: liste os cargos do mais recente ao mais antigo. -->
+        <div class="subrole">{{CARGO MAIS RECENTE}} &middot; {{CARGO ANTERIOR}}</div>
+        <ul>
+          <li>{{O que fez e o resultado.}}</li>
+          <li>{{O que fez e o resultado.}}</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OPCIONAL: só se a bíblia tiver um case forte (parte 3). -->
+    <section>
+      <div class="label">Projeto em destaque</div>
+      <div class="row">
+        <div class="org">{{NOME DO PROJETO}}</div>
+        <div class="stack">{{ferramenta &middot; método &middot; área (opcional)}}</div>
+      </div>
+      <p class="body" style="margin-top: 6px">{{Contexto e o que foi feito, em 2 ou 3 frases.}}</p>
+      <ul>
+        <li><strong>{{Ponto forte em negrito.}}</strong> {{Explicação curta com resultado.}}</li>
+        <li>{{Reconhecimento ou impacto.}}</li>
+      </ul>
+    </section>
+
+    <section class="skills">
+      <div class="label">Competências</div>
+      <!-- Uma .line por categoria. Só o que é verdadeiro e relevante para o cargo-alvo. -->
+      <div class="line">
+        <div class="k">Foco</div>
+        <div class="v">{{área principal}} &middot; {{especialidade}}</div>
+      </div>
+      <div class="line">
+        <div class="k">{{CATEGORIA}}</div>
+        <div class="v">{{item}} &middot; {{item}} &middot; {{item}}</div>
+      </div>
+      <div class="line">
+        <div class="k">Ferramentas</div>
+        <div class="v">{{ferramenta}} &middot; {{ferramenta}} &middot; {{ferramenta}}</div>
+      </div>
+      <div class="line">
+        <div class="k">Idiomas</div>
+        <div class="v">Português, nativo &middot; {{Inglês, nível real (evidência curta)}}</div>
+      </div>
+    </section>
+
+    <section class="edu">
+      <div class="label">Formação</div>
+      <div class="row">
+        <div>
+          <span class="course">{{CURSO}}</span>
+          <span class="gray">&middot; {{INSTITUIÇÃO}}</span>
+        </div>
+        <div class="meta">{{AAAA}} - {{AAAA ou Em andamento}}</div>
+      </div>
+      <!-- OPCIONAL: cursos e certificações relevantes e válidos, no mesmo formato. -->
+      <div class="row">
+        <div>
+          <span class="course">{{CERTIFICAÇÃO OU CURSO}}</span>
+          <span class="gray">&middot; {{INSTITUIÇÃO}}</span>
+        </div>
+        <div class="meta">{{AAAA}}</div>
+      </div>
+    </section>
+
+  </body>
+</html>

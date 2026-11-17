@@ -1,0 +1,38 @@
+# Seus dados pessoais: nunca vão para o git.
+biblia/
+curriculo/
+linkedin/
+site/
+entrada/*
+!entrada/O-QUE-COLOCAR-AQUI.md
+documentos/*
+!documentos/LEIA.md
+vagas/*
+!vagas/README.md
+
+# Saídas do radar
+radar/dados/
+radar/vistas.json
+radar/candidaturas.json
+radar/relatorios/*
+!radar/relatorios/index.html
+
+# Atenção: depois da etapa 4, radar/config.json e radar/perfil.md passam a ter
+# o seu perfil. Se o seu repositório for público, não faça commit deles.
+
+# Sistema
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testes: saídas das simulações (dados fictícios, grandes)
+testes/resultados/*
+!testes/resultados/RELATORIO.md
+!testes/resultados/achados-das-simulacoes.md
+!testes/resultados/avaliacoes-resumo.md
+!testes/resultados/ideias-de-projetos-parecidos.md
+
+# Perfil temporário do Edge usado para gerar PDF
+.edge/
