@@ -24,7 +24,7 @@ import gerar_relatorio as g  # noqa: E402
 
 RELATORIOS = g.RELATORIOS
 # Lacunas que não se resolvem estudando: ficam fora de "o que estudar".
-ESTRUTURAIS = {"local", "senioridade"}
+ESTRUTURAIS = {"local", "senioridade", "experiencia"}
 
 
 def carregar(dias):

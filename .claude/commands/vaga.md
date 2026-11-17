@@ -71,6 +71,10 @@ Crie `vagas/AAAA-MM-empresa-cargo/` (minúsculas, com hífen) com:
 - Toda resposta do formulário que depende dela (disponibilidade, escala,
   horário, viagem, mudança, nível de ferramenta) e que ela não disse: pergunte
   antes. Não responda "sim" por ela.
+- **Vaga presencial:** pergunte como ela chega (transporte público, fretado,
+  carro), quanto tempo leva e se o horário e a escala servem, antes de
+  recomendar. Turno que começa cedo ou termina tarde com deslocamento longo é
+  risco a dizer.
 - **Pretensão salarial:** compare com o mínimo da bíblia e com a faixa de
   mercado (duas fontes). Se a pretensão ficar abaixo do mínimo dela ou fora do
   mercado, diga isso.

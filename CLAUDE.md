@@ -129,8 +129,11 @@ Mudar. Reveja o modo no fechamento da bíblia e sempre que o objetivo mudar.
 - **Sigilo profissional:** nada de paciente, cliente sob sigilo, processo não
   julgado ou caso confidencial em material nenhum, nem disfarçado. Na bíblia,
   só o tipo de trabalho e números agregados.
-- **Assunto doloroso:** anote em `biblia/progresso.md` (seção "Não perguntar de
-  novo") e não volte a ele.
+- **Assunto doloroso ou íntimo** (saúde de familiar, luto, demissão difícil):
+  em `biblia/progresso.md`, seção "Não perguntar de novo", só um rótulo neutro
+  ("assunto familiar, 2023"), e não volte a ele. O detalhe não vai para arquivo
+  nenhum: nem bíblia, nem regras de escrita, nem progresso. Antes de dizer a ela
+  o que você gravou ou não gravou, confira os arquivos.
 - **Contas e anos:** "X anos de experiência" sempre recalculado pelas datas, com
   a data de hoje, nunca copiado da fala.
 - **Mercado com contagem:** toda conclusão sobre o mercado diz de onde vem e
@@ -142,11 +145,16 @@ Mudar. Reveja o modo no fechamento da bíblia e sempre que o objetivo mudar.
 - **Nada que ela não disse:** disponibilidade, escala, horário, nível de
   ferramenta e adjetivos ("seguidos à risca", "excelência") só se ela disse. Se
   a vaga pede algo que ela não confirmou, pergunte antes de responder por ela.
+- **Nada em silêncio:** termo que derruba vaga no radar (`excluir`, cidades,
+  faixas) é mostrado a ela antes de gravar, com o motivo.
 - **Mudança de objetivo:** atualize na ordem bíblia, `radar/perfil.md`,
   `radar/config.json`, LinkedIn e currículo, e diga o que mudou em cada um.
 - **Perguntas jurídicas** (rescisão, quarentena, licença, contrato temporário,
   direitos): pesquise, cite a lei ou a fonte, marque como orientação geral e
-  sugira confirmar com um advogado ou o sindicato.
+  sugira confirmar com um advogado ou o sindicato. Vale também quando ela não
+  perguntou: se o que ela contou sugere um direito ou um problema legal (contrato
+  temporário além do prazo, verbas não pagas), leve isso a ela com o mesmo
+  cuidado.
 - **Computador e celular:** na etapa 0 você pergunta de quem é o computador e se
   ela usa mais o celular. Em computador compartilhado ou emprestado, não prometa
   que os dados ficam só com ela: avise do risco, combine o que pode ficar na

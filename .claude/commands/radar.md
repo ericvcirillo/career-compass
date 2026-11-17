@@ -47,7 +47,9 @@ diga isso com clareza e combine o complemento:
   delas.
 
 As buscas complementares vão para `radar/perfil.md`, seção "Fontes
-complementares", e o texto da tarefa manda repeti-las todo dia. Uma busca que só
+complementares", e o texto da tarefa manda repeti-las todo dia. As vagas que elas
+acham entram no relatório como as do coletor (fonte `web: <site>`), não só nas
+observações. Uma busca que só
 funcionou na calibragem e não entra na tarefa deixa o radar cego no dia
 seguinte.
 

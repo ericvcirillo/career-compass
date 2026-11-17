@@ -24,7 +24,7 @@ GRUPOS = [
 CATEGORIAS = {
     "idioma": "Idioma", "tecnica": "Conhecimento técnico", "ferramenta": "Ferramenta ou sistema",
     "dominio": "Setor ou domínio", "certificacao": "Certificação ou registro", "formacao": "Formação",
-    "senioridade": "Senioridade", "gestao": "Gestão de pessoas", "local": "Local", "outro": "Outro",
+    "senioridade": "Senioridade", "experiencia": "Experiência", "gestao": "Gestão de pessoas", "local": "Local", "outro": "Outro",
     # categorias antigas, aceitas para não quebrar relatórios já gravados
     "codigo": "Código", "cloud-infra": "Cloud e infra", "dados": "Dados", "seguranca": "Segurança", "vendas": "Vendas",
 }

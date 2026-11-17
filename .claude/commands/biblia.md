@@ -185,7 +185,10 @@ para a preparação de entrevista.
    que já apareceu e peça para ela corrigir e completar.
 2. Registros e habilitações que a área exige ou valoriza: registro de classe
    (CRM, COREN, OAB, CREA, CRC, CRP...), licenças, CNH e categoria, normas
-   regulamentadoras, certificados obrigatórios. Situação e validade.
+   regulamentadoras, certificados obrigatórios. Situação e validade. Habilitação
+   que abre outro caminho (CNH profissional C, D ou E, NR de operação de
+   máquina, curso técnico) vira pergunta: "você usaria isso para trabalhar?"
+   Se sim, entra como cargo-alvo ou plano B no bloco 6.
 3. Conhecimentos técnicos da área (normas, metodologias, processos).
 4. Idiomas, com o nível real. Para inglês: "Você conseguiria fazer uma
    entrevista em inglês hoje?"

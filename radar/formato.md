@@ -99,7 +99,13 @@ etapa 2 de `perfil.md` encontrou:
 - **modelo:** `remoto`, `hibrido`, `presencial`, `nao-informado`.
 - **moeda:** `BRL`, `USD`, `EUR`, `outra`, `nao-informada`.
 - **categoria** (requisitos não atendidos): `idioma`, `tecnica`, `ferramenta`,
-  `dominio`, `certificacao`, `formacao`, `senioridade`, `gestao`, `local`, `outro`.
+  `dominio`, `certificacao`, `formacao`, `senioridade`, `experiencia` (tempo ou
+  vivência que não se estuda, como "3 anos liderando equipe"), `gestao`, `local`,
+  `outro`.
+- **fonte:** a do coletor (`gupy`, `linkedin`, ...) ou, para vaga achada nas
+  buscas complementares, `web: <site>` (ex.: `web: infojobs`). Vaga da web entra
+  no relatório como qualquer outra; se só deu para ler um resumo, isso conta como
+  incerteza.
 
 ## Regras para os requisitos
 

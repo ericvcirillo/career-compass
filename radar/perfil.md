@@ -54,6 +54,10 @@ Conversões (estimativas, diga sempre que são estimativas):
 - **Último salário com mais de 2 anos ou mudança de área:** a referência é a
   faixa de mercado do cargo-alvo (duas fontes), não o último.
 
+**Mínimo acima do último** (quem quer subir): as faixas da tabela passam a ser
+abaixo do mínimo (descartar, salvo motivo forte escrito), do mínimo ao alvo
+(média) e acima do alvo (alta). Reescreva a tabela acima com os valores dela.
+
 **Faixa de mercado** (preencha com as fontes): `[cargo-alvo: R$ X a Y (fontes);
 plano B: R$ X a Y (fontes)]`
 
@@ -165,7 +169,8 @@ passa por esta lista antes de entrar no relatório:
 partida.]`
 
 - **Top 3 (de 0 a 3 vagas):** cargo-alvo, qualidade 8 ou mais, match 8 ou mais,
-  incerteza de no máximo 1, verificada e ainda aberta. São as que ela não pode
+  incerteza de no máximo 1, verificada, ainda aberta e com salário publicado
+  (salário estimado não basta para Top 3; no máximo Valem a pena). São as que ela não pode
   deixar de aplicar. Dia sem nenhuma é normal.
 - **Valem a pena aplicar (até `[8]`):** pontuação 13 ou mais, qualidade 6 ou mais e
   match 6 ou mais, verificada.

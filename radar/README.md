@@ -34,7 +34,7 @@ independente do match, e mostra:
   de uma vaga boa. É o estudo com retorno mais rápido.
 - **O que mais falta e dá para estudar:** ranking dos requisitos (obrigatório pesa
   mais que desejável).
-- **Bloqueios estruturais:** local e senioridade, que não se resolvem estudando.
+- **Bloqueios estruturais:** local, senioridade e tempo de experiência, que não se resolvem estudando.
 - **Vagas boas que você já alcança:** alta qualidade sem lacuna obrigatória.
 
 Para rodar quando quiser: `python -I -X utf8 analisar_lacunas.py --dias 30 --qualidade 7`
