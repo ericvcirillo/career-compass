@@ -26,7 +26,7 @@
   },
 
   "linkedin": {
-    "_leia": "Busca pública, sem login. f_WT: 1 presencial, 2 remoto, 3 híbrido (pode combinar, ex.: '1,3'). distance em milhas, opcional. janela_dias: 2 no dia a dia; para uma rodada larga use --janela-linkedin 30.",
+    "_leia": "Busca pública, sem login. f_WT: 1 presencial, 2 remoto, 3 híbrido (pode combinar, ex.: '1,3'). distance em milhas, opcional. location: para cidade pequena, use só o nome da cidade (ex.: 'Cajamar'); com estado e país o LinkedIn às vezes ignora o local. janela_dias: 2 no dia a dia; para uma rodada larga use --janela-linkedin 30.",
     "ativo": true,
     "termos": ["analista financeiro", "fp&a", "controller", "analista de controladoria", "financial analyst"],
     "modos": [

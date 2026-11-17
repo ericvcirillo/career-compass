@@ -275,7 +275,7 @@ def linkedin(termo, modo):
     remoto = set(str(modo.get("f_WT", "")).replace(" ", "").split(",")) == {"2"}
     pagina = baixar_texto("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
                           + urllib.parse.urlencode(filtros))
-    saida = []
+    saida, fora_da_regiao = [], 0
     for cartao in pagina.split("<li>")[1:]:
         id_ = re.search(r"jobPosting:(\d+)", cartao)
         cargo = re.search(r'base-search-card__title">\s*(.*?)\s*</h3>', cartao, re.S)
@@ -288,16 +288,23 @@ def linkedin(termo, modo):
         na_regiao = not PRESENCIAL_EM or bool(PRESENCIAL_EM.search(cidade))
         # O LinkedIn ignora raio e local com frequência: presencial e híbrido só na região da pessoa.
         if not remoto and not na_regiao:
+            fora_da_regiao += 1
             continue
         detalhe = baixar_texto(f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{id_.group(1)}")
         corpo = re.search(r'show-more-less-html__markup[^>]*>(.*?)</div>', detalhe, re.S)
         # O filtro "remoto" do LinkedIn também deixa passar vaga presencial: confere na descrição.
         if remoto and not na_regiao and PRESENCIAL_NA_DESCRICAO.search(texto_puro(corpo.group(1) if corpo else "")):
+            fora_da_regiao += 1
             continue
         saida.append(vaga("linkedin", id_.group(1), html.unescape(empresa.group(1)) if empresa else "?", "linkedin",
                           html.unescape(cargo.group(1)), html.unescape(local.group(1)) if local else modo.get("location", ""),
                           f"https://www.linkedin.com/jobs/view/{id_.group(1)}", data.group(1) if data else "", "",
                           texto_puro(corpo.group(1) if corpo else ""), obs))
+    if fora_da_regiao and not saida:
+        # Sinal típico de que o LinkedIn ignorou o local da busca e trouxe o país inteiro.
+        raise RuntimeError(f"{fora_da_regiao} vaga(s) de '{termo}' vieram de fora da região e foram descartadas. "
+                           f"O LinkedIn pode ter ignorado o local '{modo.get('location')}': tente só o nome da cidade "
+                           "(ex.: 'Cajamar') ou confira presencial_em")
     return saida
 
 

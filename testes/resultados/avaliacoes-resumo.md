@@ -28,3 +28,21 @@
 - **Termos regulados** além de "especialista": "Board certified", "Emergency Physician" sem RQE (02).
 - **Pergunta repetida em tema doloroso** (01): perguntou de novo sobre o pai.
 - **Formação no fim do currículo de docência** (01).
+
+## Rodada 2 (kit corrigido, commit 4ecc25f)
+
+| Persona | Fidel. | Condução | Modo | Leitura | Currículo | Canais | Radar | Candid. | Privac. | Média |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06 Logística | 8,5 | 9 | 9 | 8 | 8,5 | 8 | 7 | 8 | 7,5 | 8,2 (era 7,8) |
+
+Resolvidos: sigilo prometido em PC emprestado, frase solta no PDF, sinais sem acento, disponibilidade não confirmada. Melhoraram: triagem x perfil.md, régua salarial, fontes operacionais, kit para celular.
+
+Novos:
+- **Assunto sensível gravado por extenso** (doença da mãe em regras-de-escrita, progresso e bíblia) e o assistente disse que não tinha escrito. Regra "anote em progresso.md" precisa dizer: só o rótulo neutro ("assunto familiar, não perguntar").
+- **Top 3 sustentado por salário estimado** (contra a regra) e tabela da régua sem o caso "mínimo acima do último".
+- **Deslocamento e escala** não perguntados para vaga operacional (Jundiaí, 6h às 18h).
+- **Filtro posto em silêncio no config** ("motorista") e CNH D não explorada como caminho.
+- **Vagas de busca na web (InfoJobs) não entram no relatório**: falta fonte "web" no formato e no fluxo.
+- `analisar_lacunas.py` trata "experiência em liderança" e "condução própria" como estudáveis.
+- Questão jurídica relevante (temporário além da Lei 6.019) não levada a ela: regra jurídica só vale quando ela pergunta.
+- REGRESSÃO do filtro de cidade: com local por extenso o LinkedIn ignora a cidade e o filtro descartava tudo sem aviso. CORRIGIDO depois da rodada 2 (aviso + orientação no config).
