@@ -206,7 +206,8 @@ contexto limpo, que lê só os arquivos e a bíblia.
 | `biblia/` | Bíblia de carreira (fonte de verdade), progresso da entrevista e regras de escrita. |
 | `curriculo/` | Currículo base em HTML e PDF (PT e, se fizer sentido, EN). |
 | `linkedin/` | Diagnóstico e textos prontos do LinkedIn, e a cópia do perfil antigo. |
-| `radar/` | Radar de vagas: configuração, regras de nota, scripts, relatórios e a fila de candidatura (`proxima_vaga.py`, `candidaturas.json`). |
+| `radar/` | Radar de vagas: configuração, regras de nota, scripts, relatórios, a fila de candidatura (`proxima_vaga.py`, `candidaturas.json`) e o cadastro de empresas (`empresas.py`, `empresas.json`). |
+| `.claude/agents/` | Agentes que o radar usa para ler a web: `verificador-vagas` e `checador-empresas`. |
 | `vagas/` | Uma pasta por candidatura (currículo adaptado, carta, formulário e, se chegar lá, a entrevista: artigo de estudo, casos, case de prova, treino, gravações e análises). `vagas/README.md` é o painel e guarda as lições. |
 | `site/` | Site pessoal, se ela quiser. |
 

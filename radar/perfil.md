@@ -67,6 +67,9 @@ Buscas na web que a tarefa diária repete (ex.: "vagas supervisor de produção
 São Bernardo do Campo site:indeed.com.br", site de carreiras de empresas-alvo,
 editais de concurso). `[preencher na etapa 4]`
 
+Sites de carreira de empresas-alvo não precisam ficar aqui: vão para o cadastro
+`empresas.json` e entram no rodízio (ver "Empresas e sinais de golpe").
+
 ## Quem é a pessoa (resumo)
 
 `[6 a 10 linhas tiradas da bíblia: cargo e área, anos de experiência, empresas,
@@ -150,8 +153,8 @@ passa por esta lista antes de entrar no relatório:
 1. **Abra a vaga original.** Para Greenhouse, Ashby ou Lever, rode
    `python -I -X utf8 verificar.py --url <link>`. Para vaga de agregador ou do LinkedIn,
    tente `python -I -X utf8 verificar.py --empresa "<Empresa>" --cargo "<cargo>"`. Para
-   Gupy e outros sites, use `python -I -X utf8 verificar.py --url <link>` ou a leitura de
-   páginas da web.
+   Gupy e outros sites, use `python -I -X utf8 verificar.py --url <link>`; se a página
+   não abrir ou vier sem texto, mande o link ao agente `verificador-vagas`.
 2. **Link direto:** use o link do site da própria empresa (ou da página dela na
    Gupy) sempre que existir.
 3. **Ainda aberta?** Vaga encerrada vai para descartadas com esse motivo.
@@ -162,9 +165,42 @@ passa por esta lista antes de entrar no relatório:
    mercado, dizendo a fonte.
 7. **Formulário:** se der para ver, compare as perguntas eliminatórias com as
    respostas verdadeiras da pessoa (pela bíblia).
-8. **Reputação:** Glassdoor ou equivalente e notícias recentes de demissão em
-   massa.
-9. Refaça as notas e preencha `verificacao` no JSON (ver `formato.md`).
+8. **Empresa:** rode `python -I -X utf8 empresas.py --checar "<Empresa>"`. Se a
+   checagem guardada valer (até 90 dias), use; senão, mande a empresa ao agente
+   `checador-empresas` e grave a resposta no cadastro (ver "Empresas e sinais de
+   golpe" abaixo).
+9. **Golpe:** leia os sinais de golpe do `verificar.py` e do coletor
+   (`possivel_golpe`). Confirmado na leitura, a vaga é descartada com o motivo.
+10. Refaça as notas e preencha `verificacao` no JSON (ver `formato.md`).
+
+## Empresas e sinais de golpe
+
+O cadastro `empresas.json` (mantido por `empresas.py`) guarda o que já se sabe de
+cada empresa: site, página de carreiras, se contrata no Brasil e a checagem de
+reputação, com a data. A checagem vale 90 dias, então a mesma empresa não é
+pesquisada de novo a cada vaga. O coletor traz o que o cadastro sabe para a vaga,
+no campo `empresa_cadastro`.
+
+Como usar a checagem nas notas:
+
+- **Legitimidade `suspeita`**, ou vaga com sinal de golpe confirmado (cobra taxa ou
+  compra de kit, entrevista só por WhatsApp ou Telegram, e-mail gratuito em vez do
+  domínio da empresa, pede documento ou dados bancários antes da entrevista,
+  promessa de ganho fácil): não recebe nota. Vai para descartadas com o motivo
+  "possível golpe" e entra numa linha de alerta nas observações. Golpe de vaga é
+  comum, principalmente em anúncios de agregador e de rede social.
+- **Legitimidade `incerta`** ou vaga `não confirmada` no site da empresa: incerteza
+  +1 e no máximo Avaliar.
+- **Reputação `ruim`** com muitas avaliações: desconte na qualidade e diga em
+  `atencao`. `mista`: só em `atencao`. Nunca desconte por meia dúzia de
+  avaliações; diga quantas são.
+
+**Rodízio dos sites de carreira.** Empresas que o coletor não cobre (não usam um
+board com API) têm a página de carreiras aberta de tempos em tempos:
+`empresas.py --rodizio 5` diz quais abrir hoje, as conferidas há mais tempo
+primeiro. A tarefa diária manda essas páginas ao agente `verificador-vagas`. Para
+pôr uma empresa no rodízio, acrescente-a ao cadastro (ou peça ao Claude) com a
+página de carreiras; `"vigiar": false` tira, `"vigiar": true` força.
 
 ## Decisão
 

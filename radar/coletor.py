@@ -54,6 +54,30 @@ CFG = {}
 CARGO_SIM = CARGO_NAO = LOCAL_SIM = OUTRA_REGIAO = PAIS = PRESENCIAL_EM = None
 REMOTO_GENERICO = re.compile(r"^\s*(fully\s+|100%\s+)?(remote|remoto|home ?office|anywhere)\s*$", re.I)
 
+# Sinais de vaga falsa ou golpe. São sinais, não veredito: a triagem lê o trecho
+# (uma vaga séria pode dizer "nunca cobramos taxa de inscrição").
+GOLPE = {
+    "pede pagamento": r"taxa de (inscri[cç][aã]o|cadastro|treinamento|matr[ií]cula)|pagamento antecipado|investimento inicial|application fee|training fee|pay (a fee|for (your )?(equipment|training))",
+    "compra de kit ou equipamento": r"compr(a|ar) (de |do |o |seu |um )?(kit|equipamento)|purchase (your own )?equipment",
+    "contato só por mensageiro": r"(entrevista|contato|chame|fale|envie|curr[ií]culo|interview|contact|message)[^.\n]{0,30}(whats ?app|telegram)",
+    "e-mail gratuito": r"[\w.+-]+@(gmail|hotmail|outlook|yahoo|bol|uol)\.com",
+    "pede documento ou dados bancários": r"envi\w* (seu |sua |o |a |uma )?(c[oó]pia (do |da )?)?(cpf|rg\b|documento|dados banc|comprovante)|bank (account )?details|copy of your (passport|id)",
+    "promessa de ganho fácil": r"renda extra|ganhe at[eé]|earn up to \$",
+}
+GOLPE_RX = {nome: re.compile(rx, re.I) for nome, rx in GOLPE.items()}
+
+
+def sinais_de_golpe(texto):
+    """Lista os sinais de golpe achados no texto, com um trecho de cada."""
+    achados = []
+    for nome, rx in GOLPE_RX.items():
+        m = rx.search(texto or "")
+        if m:
+            trecho = " ".join((texto or "")[max(0, m.start() - 40):m.end() + 40].split())
+            achados.append(f"{nome}: '{trecho}'")
+    return achados
+
+
 SINAIS_PADRAO = {
     "ingles": r"\benglish\b|ingl[eê]s",
     "espanhol": r"spanish|espa[nñ]ol",
@@ -62,6 +86,7 @@ SINAIS_PADRAO = {
     "presencial_ou_hibrido": r"\bon-?site\b|\bin-?office\b|\bhybrid\b|h[ií]brido|presencial",
     "salario_informado": r"r\$\s?\d|\busd\b|us\$|\$\s?\d",
     "exige_eua": r"authori[sz]ed to work in the (us|united states)|\bu\.?s\.? citizen|security clearance|green card",
+    "possivel_golpe": "|".join(f"(?:{rx})" for rx in GOLPE.values()),
 }
 SINAIS = {}
 
@@ -656,6 +681,25 @@ def carregar_historico():
     return avaliacoes, candidaturas, pastas
 
 
+def carregar_cadastro():
+    """Empresas já checadas (empresas.json, mantido por empresas.py), pelo nome simplificado."""
+    arquivo = PASTA / "empresas.json"
+    try:
+        dados = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else {}
+    except ValueError:
+        return {}
+    lista = dados.get("empresas", []) if isinstance(dados, dict) else dados
+    return {nome_simples(e.get("nome")): e for e in lista if isinstance(e, dict) and e.get("nome")}
+
+
+def anotar_cadastro(v, cadastro):
+    """Traz para a vaga o que o cadastro já sabe da empresa (checagem vale 90 dias)."""
+    e = cadastro.get(nome_simples(v["empresa"]))
+    if e:
+        v["empresa_cadastro"] = {k: e[k] for k in ("legitimidade", "reputacao", "aceita_brasil", "checado_em", "evidencia")
+                                 if e.get(k)}
+
+
 def anotar_historico(v, historico):
     """Marca repostagens e vagas já trabalhadas, para a triagem não refazer nem recomendar de novo."""
     avaliacoes, candidaturas, pastas = historico
@@ -771,8 +815,10 @@ def main():
             vistas[chave_ct] = hoje
 
     historico = carregar_historico()
+    cadastro = carregar_cadastro()
     for v in novas:
         anotar_historico(v, historico)
+        anotar_cadastro(v, cadastro)
 
     limite = (dt.date.today() - dt.timedelta(days=DIAS_MEMORIA)).isoformat()
     vistas = {k: d for k, d in vistas.items() if d >= limite}

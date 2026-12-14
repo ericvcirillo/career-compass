@@ -221,6 +221,15 @@ def bloco_verificacao(v):
     for q in ver.get("formulario") or []:
         itens.append(f"<li>{pill(q.get('risco'), 'formulário')} <span><b>{e(q.get('pergunta'))}</b> "
                      f"Sua resposta: {e(q.get('sua_resposta'))}</span></li>")
+    emp = ver.get("empresa") or {}
+    if emp:
+        ruim = emp.get("legitimidade") in ("incerta", "suspeita") or emp.get("reputacao") == "ruim"
+        boa = emp.get("legitimidade") in ("real", "provavelmente real") and emp.get("reputacao") in ("boa", "mista", "sem informação")
+        rotulo = f"empresa: {emp.get('legitimidade') or 'não checada'}, reputação {emp.get('reputacao') or 'não checada'}"
+        itens.append(f"<li>{pill('alerta' if ruim else ('ok' if boa else 'neutro'), rotulo)} "
+                     f"<span>{e(emp.get('evidencia'))}{(' (' + e(emp['fonte']) + ')') if emp.get('fonte') else ''}</span></li>")
+    for sinal in ver.get("sinais_de_golpe") or []:
+        itens.append(f"<li>{pill('alerta', 'possível golpe')} <span>{e(sinal)}</span></li>")
     if ver.get("observacao"):
         itens.append(f"<li>{pill('neutro', 'nota')} <span>{e(ver['observacao'])}</span></li>")
     return f'<div class="verif"><h4>Verificação</h4><ul>{"".join(itens)}</ul></div>'

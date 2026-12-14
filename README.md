@@ -25,7 +25,8 @@ included, with nothing made up about you.
 4. **When it's time to move.** An application queue that keeps the best
    openings from being forgotten, tailored resume (HTML/PDF, PT and EN), LinkedIn
    rewrite, form answers and cover letter per opening. All generated from the
-   bible.
+   bible. Every employer gets a legitimacy and reputation check (cached for 90
+   days) and postings with scam signs are flagged, not recommended.
 5. **Interview prep that goes past the usual.** A long-form study article built
    to be read on a phone, a crash course when the role needs a field you don't
    know, real stories ready with the numbers you actually have, a small proof
@@ -158,6 +159,12 @@ sentido.
 
 ## Novidades de dezembro de 2026
 
+- **Empresas e golpes:** cada empresa que aparece é checada (se existe, se
+  contrata no Brasil, como é trabalhar lá) e a checagem fica guardada por 90 dias.
+  Vagas com sinais de golpe (cobram taxa, entrevista só por WhatsApp, pedem
+  documento) viram alerta em vez de recomendação. A leitura da web é feita por
+  dois agentes num modelo mais barato.
+- **Sites de carreira sem API:** entram num rodízio, algumas páginas por dia.
 - **Radar:** o LinkedIn cobre sozinho os dias em que o computador ficou desligado
   e não baixa de novo vaga já vista. Vagas repostadas e vagas que você já fez não
   voltam como novidade, e uma vaga que chega por duas fontes aparece uma vez só.
@@ -199,7 +206,7 @@ atualiza o texto da tarefa agendada.
 | `CLAUDE.md` | Instruções que o Claude lê em toda conversa: papel, regras e status. |
 | `.claude/commands/` | Roteiro de cada etapa (viram os atalhos `/etapa`). |
 | `modelos/` | Modelos da bíblia, do currículo, da candidatura, do artigo de estudo e as regras de escrita. |
-| `radar/` | Scripts do radar (coleta, verificação, relatório, análise de lacunas e fila de candidatura). |
+| `radar/` | Scripts do radar (coleta, verificação, relatório, análise de lacunas, fila de candidatura e cadastro de empresas). |
 | `ferramentas/` | Audiobook de estudo e transcrição local de gravações. |
 | `entrada/`, `documentos/`, `vagas/` | Onde entra o seu material e saem as candidaturas. |
 

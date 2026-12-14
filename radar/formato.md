@@ -78,6 +78,8 @@ etapa 2 de `perfil.md` encontrou:
   "formulario": [
     {"pergunta": "Possui CRC ativo?", "sua_resposta": "Não", "risco": "alerta"}
   ],
+  "empresa": {"legitimidade": "real", "reputacao": "mista", "evidencia": "Glassdoor 3,8 (210 avaliações); demissões em 03/2026", "fonte": "cadastro de 10/12/2026"},
+  "sinais_de_golpe": [],
   "observacao": "Verificada em 10/11/2026."
 }
 ```
@@ -92,6 +94,15 @@ etapa 2 de `perfil.md` encontrou:
   pessoa (pela bíblia) e o risco: `ok`, `alerta` (pode pesar contra) ou
   `bloqueio` (a resposta verdadeira elimina). Se o formulário não estiver
   visível, deixe a lista vazia e diga isso em `observacao`.
+- **empresa:** o que o cadastro (`empresas.json`) ou o agente `checador-empresas`
+  disse da empresa: `legitimidade` (real, provavelmente real, incerta, suspeita),
+  `reputacao` (boa, mista, ruim, sem informação), `evidencia` com a fonte e, em
+  `fonte`, de onde veio ("cadastro de DD/MM/AAAA" ou "checada hoje").
+- **sinais_de_golpe:** os sinais que o `verificar.py`, o coletor (sinal
+  `possivel_golpe`) ou o `verificador-vagas` acharam e que a leitura confirmou,
+  com o trecho. Lista vazia se nenhum. Vaga com golpe confirmado não fica nos
+  recomendados: vai para descartadas com o motivo e entra numa linha de
+  `observacoes` como alerta.
 - Descartadas não levam `verificacao`.
 
 ## Repostagens, registro e avisos do coletor

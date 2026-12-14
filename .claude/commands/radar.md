@@ -43,8 +43,10 @@ diga isso com clareza e combine o complemento:
   na tarefa diária buscas na web no Indeed, InfoJobs, agências e Sine/PAT da
   cidade.
 - **Empresas que publicam em Workday, SuccessFactors ou site próprio** (indústria
-  farmacêutica, grandes empresas): inclua buscas na web pelos sites de carreira
-  delas.
+  farmacêutica, grandes empresas): ponha cada uma no cadastro `radar/empresas.json`
+  com a página de carreiras (grave uma lista com `{"nome": ..., "site_carreiras":
+  ...}` num arquivo e rode `python -I -X utf8 empresas.py --juntar <arquivo>`). Elas
+  entram no rodízio: a tarefa diária abre algumas páginas por dia.
 
 As buscas complementares vão para `radar/perfil.md`, seção "Fontes
 complementares", e o texto da tarefa manda repeti-las todo dia. As vagas que elas

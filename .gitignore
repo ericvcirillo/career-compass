@@ -14,6 +14,7 @@ vagas/*
 radar/dados/
 radar/vistas.json
 radar/candidaturas.json
+radar/empresas.json
 radar/relatorios/*
 !radar/relatorios/index.html
 

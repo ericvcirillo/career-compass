@@ -26,7 +26,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # funciona com python -I
-from coletor import baixar, baixar_texto, texto_puro  # noqa: E402
+from coletor import baixar, baixar_texto, sinais_de_golpe, texto_puro  # noqa: E402
 
 PASTA = Path(__file__).resolve().parent
 BRASIL = re.compile(r"brazil|brasil|s[aã]o paulo|\blatam\b|latin america|south america", re.I)
@@ -319,6 +319,7 @@ def pagina_generica(url):
     print("- Não é um board com API conhecida: o formulário não dá para ler por aqui.")
     m = SALARIO_TEXTO.search(texto)
     print(f"- Salário citado na página: {m.group(1)[:120] if m else 'nenhum encontrado'}")
+    print("- Sinais de golpe: " + ("; ".join(sinais_de_golpe(texto)) or "nenhum visto"))
     print("\n## Texto da página (até 15 mil caracteres)\n")
     print(texto[:15000] or "(página sem texto legível: pode ser carregada por JavaScript; use a leitura de páginas da web)")
 
@@ -404,6 +405,8 @@ def main():
         print("\n## Outras perguntas do formulário")
         for q in outras:
             print(f"- {q['pergunta']}{' (obrigatória)' if q['obrigatoria'] else ''}")
+    print("\n## Sinais de golpe")
+    print("\n".join(f"- {g}" for g in sinais_de_golpe(d["descricao"])) or "- Nenhum visto.")
     print("\n## Descrição completa\n")
     print(d["descricao"])
 

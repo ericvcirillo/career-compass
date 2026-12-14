@@ -66,6 +66,24 @@ independente do match, e mostra:
 
 Para rodar quando quiser: `python -I -X utf8 analisar_lacunas.py --dias 30 --qualidade 7`
 
+## Empresas, golpes e rodízio
+
+O cadastro `empresas.json` guarda o que o radar já sabe de cada empresa: site,
+página de carreiras, se contrata no Brasil e a checagem de reputação (se a empresa
+é real e como é trabalhar lá), com a data. A checagem vale 90 dias, então a mesma
+empresa não é pesquisada de novo a cada vaga.
+
+- **Checagem:** quem pesquisa é o agente `checador-empresas`, num modelo mais
+  barato. A tarefa pergunta ao `empresas.py --checar` quais empresas precisam de
+  checagem e grava a resposta com `--juntar`.
+- **Golpes:** o coletor e o `verificar.py` marcam sinais de vaga falsa (cobra taxa,
+  entrevista só por WhatsApp, e-mail gratuito, pede documento ou dados bancários).
+  Golpe confirmado não entra nos recomendados e aparece como alerta.
+- **Rodízio:** empresas que não usam um board com API têm a página de carreiras
+  aberta de tempos em tempos pelo agente `verificador-vagas`, 5 por dia, as
+  conferidas há mais tempo primeiro. As empresas recomendadas nos relatórios
+  entram sozinhas no cadastro (`--semear`).
+
 ## Fontes
 
 | Fonte | O que traz | Liga em `config.json` |
@@ -93,6 +111,8 @@ lugar para olhar.
 | `coletor.py` | Coleta. `python -I -X utf8 coletor.py --sem-marcar` testa sem gravar o histórico (grava em `dados/teste-AAAA-MM-DD.json`). |
 | `proxima_vaga.py` | Fila de candidatura: a próxima vaga, se ainda está aberta, e o registro de status (`--marcar "<link ou empresa>" --status enviada`). |
 | `candidaturas.json` | Registro do que já foi feito com cada vaga recomendada (criado na primeira marcação; fora do git). |
+| `empresas.py` | Cadastro de empresas (`empresas.json`): `--checar "A, B"` diz quais precisam de checagem de reputação, `--rodizio 5` lista as páginas de carreira para abrir hoje, `--semear` traz as empresas recomendadas dos relatórios, `--juntar arquivo.json` grava o que os agentes devolveram. |
+| `empresas.json` | O cadastro: site, página de carreiras, se contrata no Brasil, legitimidade e reputação com a data da checagem (vale 90 dias). |
 | `verificar.py` | Verificação de uma vaga: link direto, descrição completa, salário, perguntas do formulário (Greenhouse, Ashby, Lever) e texto da página para outros sites. |
 | `gerar_relatorio.py` | Gera o HTML do dia e o índice a partir do JSON. |
 | `analisar_lacunas.py` | Análise de lacunas. `--tags` lista as tags de requisito já usadas. |
