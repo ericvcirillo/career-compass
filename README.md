@@ -196,6 +196,14 @@ atualiza o texto da tarefa agendada.
   LinkedIn nem site.
 - Documentos com CPF ou RG (histórico escolar, por exemplo) ficam em
   `documentos/` e nunca são publicados.
+- O radar lê a busca pública de vagas do LinkedIn, sem login e sem a sua conta.
+  Mesmo assim, os termos de uso do LinkedIn proíbem coleta automática, inclusive
+  de páginas públicas. O risco prático é baixo (o pior que costuma acontecer é o
+  LinkedIn recusar os pedidos por um tempo), mas a decisão é sua: para não usar,
+  ponha `"ativo": false` na seção `linkedin` do `radar/config.json`. O radar
+  segue com a Gupy, as empresas-alvo e os agregadores. Os alertas por e-mail
+  (`--linkedin-ids`) também abrem a página da vaga no LinkedIn: desligando, peça
+  também para a tarefa não usar essa parte.
 - Gravação de entrevista só com o entrevistador sabendo, e fica só com você. A
   transcrição roda no seu computador, sem mandar o áudio para nenhum serviço.
 

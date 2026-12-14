@@ -89,7 +89,7 @@ empresa não é pesquisada de novo a cada vaga.
 | Fonte | O que traz | Liga em `config.json` |
 |-------|-----------|------------------------|
 | Gupy | Portal público com vagas de milhares de empresas brasileiras, a maioria CLT. | `gupy.ativo` |
-| LinkedIn | Busca pública de vagas, sem login, por termo e por local (remoto, presencial, híbrido). | `linkedin.ativo` |
+| LinkedIn | Busca pública de vagas, sem login, por termo e por local (remoto, presencial, híbrido). Os termos de uso do LinkedIn proíbem coleta automática: veja "Privacidade" no README principal antes de deixar ligado. | `linkedin.ativo` |
 | Empresas-alvo | APIs públicas de Greenhouse, Lever e Ashby das empresas listadas. | `empresas` |
 | Agregadores remotos | Himalayas, Remotive, Get on Board, We Work Remotely e Remote OK (vagas remotas internacionais). | `agregadores` |
 | Alertas do LinkedIn no Gmail | Opcional. A tarefa lê (só leitura) os alertas por e-mail e roda `--linkedin-ids`. | texto da tarefa |
