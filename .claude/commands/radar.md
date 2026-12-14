@@ -105,6 +105,10 @@ navegador. Explique em poucas linhas como ler:
   vaga X" (etapa `/vaga`).
 - **Valem a pena:** aplicar quando der, depois do Top 3.
 - **Avaliar:** falta um dado ou tem um bloqueio; vale uma olhada.
+- **Fila de candidatura:** as recomendadas de todos os dias que ainda esperam
+  por ela. Para pegar a próxima, é só pedir "qual a próxima vaga?"
+  (`/proxima-vaga`). Quando ela contar que enviou ou pulou uma vaga, você
+  registra, e a fila anda.
 - **Descartadas:** ficam registradas para a análise de lacunas.
 - **Notas:** qualidade (o que a vaga oferece) + match (quanto a experiência dela
   cobre) - incerteza (o que não deu para confirmar), de 0 a 20.

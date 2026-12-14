@@ -94,6 +94,24 @@ etapa 2 de `perfil.md` encontrou:
   visível, deixe a lista vazia e diga isso em `observacao`.
 - Descartadas não levam `verificacao`.
 
+## Repostagens, registro e avisos do coletor
+
+- Vaga com `candidatura` (já está em `candidaturas.json`), ou com `historico` e
+  sem nenhuma mudança em relação à avaliação anterior: não vira entrada em
+  "vagas". Entra numa linha de `observacoes` ("Repostagens sem mudança: Empresa
+  (cargo, grupo anterior em DD/MM); ...").
+- Vaga com `historico` em que algo mudou: entrada completa, com as notas novas, o
+  mesmo nome de empresa e de cargo da entrada anterior (para substituir a antiga
+  na fila e na análise de lacunas) e o que mudou em `atencao` ou `motivo_descarte`.
+- `contagens` pode levar `"repostagens": N` (quantas das novas eram repostagens
+  ou já estavam no registro).
+- `avisos` do coletor (uma busca que falhou, detalhe que não baixou) vão para
+  `observacoes`, numa linha só. `erros` vão para `fontes_com_erro`.
+
+A seção "Fila de candidatura" do HTML não vem do JSON: `gerar_relatorio.py` monta
+na hora, com os relatórios de todos os dias, `candidaturas.json` e as pastas de
+`../vagas/`.
+
 ## Valores fechados
 
 - **grupo:** `top3`, `vale`, `avaliar`, `descartada`.

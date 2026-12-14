@@ -21,7 +21,34 @@ as análises de lacunas.
    `relatorios/AAAA-MM-DD.json` no formato de `formato.md`.
 3. `gerar_relatorio.py` transforma o JSON em `relatorios/AAAA-MM-DD.html` e
    atualiza `relatorios/index.html`.
-4. No dia 1 de cada mês, a tarefa roda também `analisar_lacunas.py`.
+4. Uma vez por mês, a tarefa roda também `analisar_lacunas.py`.
+
+## Fila de candidatura
+
+Vaga recomendada que fica parada fecha. Por isso o radar guarda uma fila: todas as
+vagas de Top 3, Valem a pena e Avaliar de qualquer dia, menos as que já estão em
+`candidaturas.json` (preparadas, enviadas, puladas, fechadas) e as de empresas com
+pasta em `../vagas/`. Todo relatório mostra a fila, e o resumo diz qual é a
+próxima.
+
+Para pegar a próxima vaga, é só pedir ao Claude "qual a próxima vaga?" (ou
+`/proxima-vaga`). Ele roda `proxima_vaga.py`, confere se a vaga segue aberta e
+monta a candidatura. Quando você contar que enviou, pulou ou foi chamada, ele
+registra.
+
+## Repostagens
+
+Empresas repostam a mesma vaga com outro número. O coletor compara cada vaga nova
+com os relatórios anteriores, com `candidaturas.json` e com `../vagas/`, e marca na
+própria vaga o que já se sabe. A tarefa não reavalia o que nada mudou: anota numa
+linha das observações.
+
+## Janela do LinkedIn
+
+O coletor busca no LinkedIn as vagas publicadas desde a última coleta, mais um dia
+de folga (no mínimo o `janela_dias` do config, no máximo 14 dias). Se o computador
+ficou desligado no fim de semana, a segunda-feira cobre os dias perdidos. Para uma
+rodada larga, como a primeira, use `--janela-linkedin 30`.
 
 ## Análise de lacunas
 
@@ -64,6 +91,8 @@ lugar para olhar.
 | `formato.md` | Formato do JSON do relatório e regras dos requisitos (tags e categorias). |
 | `tarefa-agendada.md` | Texto da tarefa diária. |
 | `coletor.py` | Coleta. `python -I -X utf8 coletor.py --sem-marcar` testa sem gravar o histórico (grava em `dados/teste-AAAA-MM-DD.json`). |
+| `proxima_vaga.py` | Fila de candidatura: a próxima vaga, se ainda está aberta, e o registro de status (`--marcar "<link ou empresa>" --status enviada`). |
+| `candidaturas.json` | Registro do que já foi feito com cada vaga recomendada (criado na primeira marcação; fora do git). |
 | `verificar.py` | Verificação de uma vaga: link direto, descrição completa, salário, perguntas do formulário (Greenhouse, Ashby, Lever) e texto da página para outros sites. |
 | `gerar_relatorio.py` | Gera o HTML do dia e o índice a partir do JSON. |
 | `analisar_lacunas.py` | Análise de lacunas. `--tags` lista as tags de requisito já usadas. |

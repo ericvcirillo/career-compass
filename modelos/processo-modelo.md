@@ -19,9 +19,19 @@ O que a empresa faz, o que o cargo pede e por que interessa.
 |------|-------|-----------------|
 | [AAAA-MM-DD] | [etapa] | [resumo: o que perguntaram, como foi] |
 
+## Perguntas que já fizeram
+
+Anote as perguntas exatas de cada etapa logo depois (da gravação ou de memória).
+Elas dizem o que a próxima etapa vai querer aprofundar.
+
+| Etapa | Pergunta | Como respondi (em uma linha) |
+|-------|----------|------------------------------|
+
 ## Como me preparei
 
-Materiais criados, o que estudei e o que pratiquei.
+Materiais criados (artigo de estudo, estudo de domínio, casos prontos, case de
+prova, treino, áudio), o que estudei e o que pratiquei. Gravações e análises em
+`gravacoes/`.
 
 ## O que funcionou
 

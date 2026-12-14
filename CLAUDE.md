@@ -63,7 +63,7 @@ andamento").
 | 2 | Currículo base | `curriculo.md` | pendente | `curriculo/` |
 | 3 | LinkedIn | `linkedin.md` | pendente | `linkedin/linkedin.md` |
 | 4 | Radar de mercado | `radar.md` | pendente | `radar/` |
-| 5 | Candidatura (sob demanda) | `vaga.md` | a cada vaga | `vagas/` |
+| 5 | Candidatura (sob demanda) | `vaga.md` (e `proxima-vaga.md`) | a cada vaga | `vagas/`, `radar/candidaturas.json` |
 | 6 | Entrevista (sob demanda) | `entrevista.md` | a cada processo | `vagas/<processo>/` |
 | 7 | Site pessoal (opcional) | `site.md` | pendente | `site/` |
 
@@ -120,6 +120,12 @@ completar a bíblia quando der.
   dela (LinkedIn, e-mail, Gupy, sites de vaga). Você prepara, ela envia.
 - **Pesquisa:** salário, empresa e mercado se pesquisam na web, com a fonte
   citada. Diga quando for estimativa.
+- **Gravações:** conversa só se grava com o consentimento do entrevistador, e a
+  gravação nunca é publicada nem compartilhada. Pretensão salarial e dados
+  pessoais não vão para áudio gerado nem para página publicada.
+- **Registro da fila:** quando ela contar que enviou, pulou, foi chamada ou foi
+  recusada numa vaga do radar, registre com `radar/proxima_vaga.py --marcar`
+  (ver `vaga.md`). É o que mantém a fila de candidatura certa.
 
 **O modo não é definitivo.** "Quero trocar mas não sei para quê" é Explorar, não
 Mudar. Reveja o modo no fechamento da bíblia e sempre que o objetivo mudar.
@@ -195,12 +201,13 @@ contexto limpo, que lê só os arquivos e a bíblia.
 | `.claude/commands/` | Roteiro de cada etapa (também viram atalhos `/etapa` no Claude Code). |
 | `entrada/` | Material que ela já tinha: currículo antigo, PDF do LinkedIn, avaliações, certificados. |
 | `documentos/` | Documentos pessoais com CPF ou RG. Nunca publicar. |
-| `modelos/` | Modelos da bíblia, do currículo, das regras de escrita, da candidatura e do diário de processo, e o guia de PDF. |
+| `modelos/` | Modelos da bíblia, do currículo, das regras de escrita, da candidatura, do diário de processo e do artigo de estudo (`estudo-modelo.html`), e o guia de PDF. |
+| `ferramentas/` | Scripts de apoio à entrevista: `gerar_audio.py` (audiobook de estudo) e `transcrever.py` (transcreve gravações no próprio computador). |
 | `biblia/` | Bíblia de carreira (fonte de verdade), progresso da entrevista e regras de escrita. |
 | `curriculo/` | Currículo base em HTML e PDF (PT e, se fizer sentido, EN). |
 | `linkedin/` | Diagnóstico e textos prontos do LinkedIn, e a cópia do perfil antigo. |
-| `radar/` | Radar de vagas: configuração, regras de nota, scripts e relatórios. |
-| `vagas/` | Uma pasta por candidatura (currículo adaptado, carta, formulário e, se chegar lá, a entrevista). `vagas/README.md` é o painel e guarda as lições. |
+| `radar/` | Radar de vagas: configuração, regras de nota, scripts, relatórios e a fila de candidatura (`proxima_vaga.py`, `candidaturas.json`). |
+| `vagas/` | Uma pasta por candidatura (currículo adaptado, carta, formulário e, se chegar lá, a entrevista: artigo de estudo, casos, case de prova, treino, gravações e análises). `vagas/README.md` é o painel e guarda as lições. |
 | `site/` | Site pessoal, se ela quiser. |
 
 ## Quem é

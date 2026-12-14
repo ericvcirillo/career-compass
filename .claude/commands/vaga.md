@@ -4,6 +4,11 @@ Use quando a pessoa colar uma descrição de vaga, mandar um link, ou pedir "vam
 fazer a candidatura da vaga X do radar". Saída: uma pasta por vaga em `vagas/`,
 com o currículo adaptado e tudo o que ela precisa para se candidatar.
 
+Se ela pedir "a próxima vaga" sem dizer qual, rode antes, na pasta `radar/`,
+`python -I -X utf8 proxima_vaga.py`. Mostre a escolhida e as alternativas (cargo, empresa,
+pontuação, há quantos dias espera, se segue aberta) e confirme qual fazer. Se ela
+não quiser uma vaga, registre com `--status pulada` e o motivo em `--obs`.
+
 ## 1. Leia as fontes antes de qualquer coisa
 
 1. `biblia/biblia.md` (fonte de verdade)
@@ -96,8 +101,11 @@ Pergunte se quer ajustes. Lembre que quem envia é ela.
 ## 6. Registre
 
 Acrescente a vaga no painel de `vagas/README.md` (data, empresa, vaga, canal,
-etapa, status). Quando ela contar que enviou, atualize. Quando for chamada para
-entrevista, siga `.claude/commands/entrevista.md`.
+etapa, status). Se a vaga veio do radar, registre também na fila, na pasta
+`radar/`: `python -I -X utf8 proxima_vaga.py --marcar "<link>" --status preparada`.
+Quando ela contar que enviou, atualize os dois (`--status enviada`). Quando for
+chamada para entrevista, siga `.claude/commands/entrevista.md` (`--status
+em-processo`); quando for recusada, `--status reprovada` com a etapa em `--obs`.
 
 Se, no meio da candidatura, surgir um fato novo sobre a carreira dela (uma
 ferramenta que ela usou e não estava na bíblia, por exemplo), atualize a bíblia

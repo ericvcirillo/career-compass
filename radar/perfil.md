@@ -186,6 +186,26 @@ partida.]`
 Antes de gravar o relatório, confira cada vaga contra estas regras. Exceção só
 com o motivo escrito em `atencao`.
 
+## Repostagens e vagas já trabalhadas
+
+O coletor compara cada vaga nova com os relatórios anteriores, com
+`candidaturas.json` e com as pastas de `../vagas/`, e grava o resultado na
+própria vaga (em `dados/novas-AAAA-MM-DD.json`). Use esses campos antes de dar
+nota:
+
+| Campo | O que significa | O que fazer |
+|-------|-----------------|-------------|
+| `candidatura` | A pessoa já preparou, enviou ou pulou esta vaga (status e data). | Não entra no ranking nem vira entrada nova. Uma linha em observações. Só fale dela no resumo se algo importante mudou (requisito novo, salário publicado). |
+| `pasta_em_vagas` | A empresa tem pasta em `../vagas/` (candidatura feita ou processo em andamento). O nome da pasta diz o cargo. | Se é a mesma vaga, não entra no ranking. Se é outro cargo da mesma empresa, avalie normalmente e cite a pasta no resumo (às vezes é melhor falar com quem já conduz o processo do que se candidatar de novo). |
+| `historico` | A empresa já teve uma vaga com o mesmo cargo (ou quase) avaliada. Traz data, grupo, pontuação e motivo. | Compare com a avaliação anterior (o relatório daquele dia tem a entrada completa). Se for a mesma vaga e nada mudou, não grave de novo: junte todas numa linha de observações ("Repostagens sem mudança: ..."). Se a anterior estava recomendada, rode `verificar.py` de novo antes de concluir que nada mudou. Se algo mudou (local, requisitos, salário, formulário), avalie do zero e diga o que mudou. |
+| `outras_vagas_da_empresa` | A empresa já apareceu com outro cargo. | Só contexto: o que já se sabe sobre local, salário e contrato dessa empresa. |
+
+Repostagem sem mudança não vira entrada nova porque a fila de candidatura e a
+análise de lacunas ficam com a entrada mais recente de cada vaga (uma entrada curta
+apagaria a avaliação completa), e porque o relatório do dia deve mostrar só o que
+é novo. A comparação é por nome de empresa e cargo, então pode haver falso
+positivo; na dúvida, avalie como vaga nova.
+
 ## Lições dos processos reais
 
 Leia `../vagas/README.md` (painel e lições) antes de avaliar. Empresa com
@@ -201,6 +221,12 @@ Lições gerais que já valem:
   dar nota.
 - **Vaga aberta há muito tempo** (mais de 45 dias) pode ser banco de talentos.
   Conta como incerteza e entra na observação.
+- **Requisito obrigatório é filtro de verdade.** Quando a vaga diz que o centro
+  do papel é algo que a pessoa não tem (um tipo de experiência, uma linguagem,
+  um registro), é quase sempre esse o motivo da recusa, por melhor que seja a
+  preparação. Desconte no match e diga isso em `atencao`.
+- **Vaga recomendada que fica parada fecha.** A fila de candidatura existe para
+  isso: o resumo de todo dia diz qual é a próxima da fila.
 
 `[Acrescente aqui as lições de cada processo real, com a empresa entre parênteses.]`
 

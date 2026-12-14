@@ -12,13 +12,21 @@ Só usa a biblioteca padrão do Python.
 Uso:
     python -I coletor.py                    coleta e marca as vagas como vistas
     python -I coletor.py --sem-marcar       teste: não atualiza vistas.json e grava em dados/teste-AAAA-MM-DD.json
-    python -I coletor.py --janela-linkedin 30   amplia a janela do LinkedIn nesta rodada
+    python -I coletor.py --janela-linkedin 30   força a janela do LinkedIn nesta rodada, em dias
     python -I coletor.py --fontes gupy,linkedin só essas fontes (gupy, linkedin, empresas, agregadores)
     python -I coletor.py --linkedin-ids 123,456 busca essas vagas do LinkedIn (ex.: de alertas por e-mail)
+    python -I coletor.py --dias-desde-ultima    só diz há quantos dias foi a última coleta
 
 Saída: dados/novas-AAAA-MM-DD.json com as vagas que ainda não tinham aparecido,
-já filtradas por cargo e local. A triagem fina (encaixe no perfil, salário,
-requisitos) é feita depois, lendo esse arquivo e perfil.md.
+já filtradas por cargo e local, mais "erros" (fontes que falharam), "avisos"
+(uma busca que falhou, detalhe que não baixou), "dias_desde_ultima_coleta" e
+"janela_linkedin_dias". Cada vaga pode trazer "historico" (repostagem de vaga já
+avaliada num relatório), "outras_vagas_da_empresa", "candidatura" (já está em
+candidaturas.json) e "pasta_em_vagas" (a empresa tem pasta em ../vagas/). A
+triagem fina (encaixe no perfil, salário, requisitos) é feita depois, lendo esse
+arquivo e perfil.md.
+
+Rodar duas vezes no mesmo dia soma ao arquivo do dia, sem repetir vagas.
 """
 
 import concurrent.futures as cf
@@ -56,6 +64,17 @@ SINAIS_PADRAO = {
     "exige_eua": r"authori[sz]ed to work in the (us|united states)|\bu\.?s\.? citizen|security clearance|green card",
 }
 SINAIS = {}
+
+# Preenchidos em main(). JA_VISTAS evita baixar de novo o detalhe de vaga conhecida;
+# AVISOS junta problemas que não derrubam a fonte (uma busca que falhou).
+JA_VISTAS = set()
+AVISOS = []
+
+
+def conhecida(fonte, id_):
+    return f"{fonte}:{id_}" in JA_VISTAS
+
+
 PRESENCIAL_NA_DESCRICAO = re.compile(r"\bon-?site\b|\bin-?office\b|\bhybrid\b|h[ií]brid[oa]|presencial|\d\s*(x|vezes|dias?)\s*(por|na|/)\s*semana", re.I)
 
 
@@ -263,12 +282,36 @@ def gupy(termo):
 
 # ---------- LinkedIn (busca pública, sem login) ----------
 
+# Janela da busca do LinkedIn. O coletor calcula sozinho: dias desde a última coleta
+# mais 1 de sobreposição (no mínimo o janela_dias do config, no máximo 14), para não
+# perder vagas quando o radar pula um dia (computador desligado, feriado). Para uma
+# rodada "do zero", crie dados/proxima_janela_linkedin com o número de dias (ex.: 30):
+# o coletor usa uma vez e apaga o arquivo. --janela-linkedin N força na hora.
 JANELA_LINKEDIN_DIAS = 2
-PAGINAS_LINKEDIN = 4  # até 40 vagas por termo e modo
+JANELA_MAXIMA_AUTOMATICA = 14
+PAGINAS_LINKEDIN = 4  # até 40 vagas por termo e modo no dia a dia
+PAGINAS_LINKEDIN_JANELA_LARGA = 8  # quando a janela passa de 3 dias
 AVISO_JANELA = DADOS / "proxima_janela_linkedin"
 
 
-def linkedin(termo, modo):
+def dias_desde_ultima_coleta(hoje):
+    """Dias desde a última coleta gravada em dados/ (None se for a primeira)."""
+    datas = sorted(p.stem[len("novas-"):] for p in DADOS.glob("novas-????-??-??.json") if p.stem[len("novas-"):] < hoje)
+    if not datas:
+        return None
+    return (dt.date.fromisoformat(hoje) - dt.date.fromisoformat(datas[-1])).days
+
+
+def paginas_linkedin(modo):
+    """Um modo pode fixar o número de páginas com "paginas" no config."""
+    if modo.get("paginas"):
+        return int(modo["paginas"])
+    return PAGINAS_LINKEDIN if JANELA_LINKEDIN_DIAS <= 3 else PAGINAS_LINKEDIN_JANELA_LARGA
+
+
+def linkedin(termo, modo, baixadas=None):
+    """Busca pública do LinkedIn (sem login). Só baixa o detalhe das vagas ainda não vistas."""
+    baixadas = baixadas if baixadas is not None else set()
     filtros = {"keywords": termo, "location": modo.get("location", "Brazil"),
                "f_TPR": f"r{JANELA_LINKEDIN_DIAS * 86400}"}
     for chave in ("f_WT", "distance", "geoId"):
@@ -277,7 +320,7 @@ def linkedin(termo, modo):
     obs = f"fonte: LinkedIn, {modo.get('nome', modo.get('location', ''))}"
     remoto = set(str(modo.get("f_WT", "")).replace(" ", "").split(",")) == {"2"}
     cartoes = []
-    for n in range(PAGINAS_LINKEDIN):
+    for n in range(paginas_linkedin(modo)):
         try:
             pagina = baixar_texto("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
                                   + urllib.parse.urlencode({**filtros, "start": n * 10}))
@@ -304,7 +347,14 @@ def linkedin(termo, modo):
         if not remoto and not na_regiao:
             fora_da_regiao += 1
             continue
-        detalhe = baixar_texto(f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{id_.group(1)}")
+        if conhecida("linkedin", id_.group(1)) or id_.group(1) in baixadas:
+            continue
+        baixadas.add(id_.group(1))
+        try:
+            detalhe = baixar_texto(f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{id_.group(1)}")
+        except Exception as erro:  # sem o detalhe a vaga não entra (nem é marcada): volta na próxima coleta
+            AVISOS.append(f"LinkedIn, vaga {id_.group(1)}: detalhe não baixou ({erro})")
+            continue
         corpo = re.search(r'show-more-less-html__markup[^>]*>(.*?)</div>', detalhe, re.S)
         # O filtro "remoto" do LinkedIn também deixa passar vaga presencial: confere na descrição.
         if remoto and not na_regiao and PRESENCIAL_NA_DESCRICAO.search(texto_puro(corpo.group(1) if corpo else "")):
@@ -323,12 +373,23 @@ def linkedin(termo, modo):
 
 
 def linkedin_todas(_):
-    """Roda as buscas do LinkedIn uma de cada vez, para não ser bloqueado."""
+    """Roda as buscas do LinkedIn uma de cada vez, para não ser bloqueado.
+
+    Uma busca que falha vira aviso e as outras continuam; só é erro se todas falharem.
+    """
     cfg = CFG.get("linkedin") or {}
-    saida = []
-    for modo in cfg.get("modos") or [{"nome": "Brasil", "location": "Brazil"}]:
-        for termo in cfg.get("termos") or []:
-            saida.extend(linkedin(termo, modo))
+    modos = cfg.get("modos") or [{"nome": "Brasil", "location": "Brazil"}]
+    termos = cfg.get("termos") or []
+    saida, baixadas, falhas = [], set(), []
+    for modo in modos:
+        for termo in termos:
+            try:
+                saida.extend(linkedin(termo, modo, baixadas))
+            except Exception as erro:
+                falhas.append(f"LinkedIn, busca '{termo}' ({modo.get('nome', modo.get('location', ''))}): {erro}")
+    if falhas and len(falhas) == len(modos) * len(termos):
+        raise RuntimeError(f"todas as {len(falhas)} buscas falharam; primeira: {falhas[0]}")
+    AVISOS.extend(falhas)
     return saida
 
 
@@ -548,7 +609,80 @@ def argumento(nome):
     return sys.argv[sys.argv.index(nome) + 1] if nome in sys.argv and sys.argv.index(nome) + 1 < len(sys.argv) else None
 
 
-FLAGS = {"--sem-marcar": 0, "--linkedin-ids": 1, "--janela-linkedin": 1, "--fontes": 1}
+# Ordem de preferência quando a mesma vaga chega por duas fontes no mesmo dia: fica
+# a do site da empresa, depois a da Gupy (página da própria empresa), depois a do
+# LinkedIn, depois a dos agregadores. A cópia é marcada como vista.
+def prioridade(fonte):
+    if fonte not in FONTES_AGREGADAS:
+        return 0
+    return {"gupy": 1, "linkedin": 2}.get(fonte, 3)
+
+
+# ---------- Histórico: o que o radar já avaliou e o que a pessoa já preparou ----------
+
+def nome_simples(texto):
+    """Mesma normalização de proxima_vaga.py: sem parênteses, sem acentos, minúsculas."""
+    return normalizar(re.sub(r"\(.*?\)", " ", texto or ""))
+
+
+def carregar_historico():
+    avaliacoes = {}
+    for arquivo in sorted((PASTA / "relatorios").glob("????-??-??.json")):
+        try:
+            dados = json.loads(arquivo.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        for v in dados.get("vagas", []):
+            avaliacoes.setdefault(nome_simples(v.get("empresa")), []).append({
+                "data": dados.get("data") or arquivo.stem,
+                "cargo": v.get("cargo"),
+                "grupo": v.get("grupo"),
+                "pontuacao": (v.get("notas") or {}).get("pontuacao"),
+                "motivo": (v.get("motivo_descarte") or v.get("atencao") or "")[:220],
+                "link": (v.get("verificacao") or {}).get("link_direto") or v.get("link") or "",
+            })
+    registro = PASTA / "candidaturas.json"
+    try:
+        candidaturas = json.loads(registro.read_text(encoding="utf-8")) if registro.exists() else []
+    except ValueError:
+        candidaturas = []
+    pastas = []
+    pasta_vagas = PASTA.parent / "vagas"
+    if pasta_vagas.exists():
+        for p in pasta_vagas.iterdir():
+            m = re.match(r"\d{4}-\d{2}-(.+)", p.name)
+            if p.is_dir() and m:
+                pastas.append((p.name, nome_simples(m.group(1).replace("-", " "))))
+    return avaliacoes, candidaturas, pastas
+
+
+def anotar_historico(v, historico):
+    """Marca repostagens e vagas já trabalhadas, para a triagem não refazer nem recomendar de novo."""
+    avaliacoes, candidaturas, pastas = historico
+    empresa, cargo = nome_simples(v["empresa"]), nome_simples(v["cargo"])
+    da_empresa = avaliacoes.get(empresa, [])
+
+    def mesmo_cargo(outro):
+        outro = nome_simples(outro)
+        return bool(cargo and outro) and (cargo == outro or cargo in outro or outro in cargo)
+
+    mesmas = [a for a in da_empresa if mesmo_cargo(a["cargo"])]
+    if mesmas:
+        v["historico"] = mesmas[-3:]
+    outras = [a for a in da_empresa if not mesmo_cargo(a["cargo"])]
+    if outras:
+        v["outras_vagas_da_empresa"] = [{k: a[k] for k in ("data", "cargo", "grupo", "pontuacao")} for a in outras[-3:]]
+    for c in candidaturas:
+        chave_empresa, _, chave_cargo = (c.get("chave") or "").partition("|")
+        if chave_empresa == empresa and mesmo_cargo(chave_cargo):
+            v["candidatura"] = {k: c.get(k) for k in ("status", "data", "obs", "link")}
+    # A pasta se chama AAAA-MM-empresa-cargo: basta o nome da empresa abrir o resto.
+    achadas = [nome for nome, resto in pastas if empresa and (resto == empresa or resto.startswith(empresa + " "))]
+    if achadas:
+        v["pasta_em_vagas"] = achadas
+
+
+FLAGS = {"--sem-marcar": 0, "--dias-desde-ultima": 0, "--linkedin-ids": 1, "--janela-linkedin": 1, "--fontes": 1}
 
 
 def conferir_argumentos():
@@ -566,23 +700,37 @@ def main():
     global JANELA_LINKEDIN_DIAS
     sys.stdout.reconfigure(encoding="utf-8")
     conferir_argumentos()
+    hoje = dt.date.today().isoformat()
+    if "--dias-desde-ultima" in sys.argv:
+        # Só informa há quantos dias foi a última coleta (0 se for a primeira), sem coletar nada.
+        print(dias_desde_ultima_coleta(hoje) or 0)
+        return
     carregar_config()
     if not CFG.get("configurado"):
         sys.exit("O radar ainda não foi configurado. Rode a etapa 4 (/radar) para preencher config.json.")
     marcar = "--sem-marcar" not in sys.argv
-    hoje = dt.date.today().isoformat()
     vistas = json.loads(VISTAS.read_text(encoding="utf-8")) if VISTAS.exists() else {}
-
-    JANELA_LINKEDIN_DIAS = int((CFG.get("linkedin") or {}).get("janela_dias") or 2)
-    if argumento("--janela-linkedin"):
-        JANELA_LINKEDIN_DIAS = int(argumento("--janela-linkedin"))
-    elif AVISO_JANELA.exists() and marcar:
-        JANELA_LINKEDIN_DIAS = int(AVISO_JANELA.read_text().strip() or JANELA_LINKEDIN_DIAS)
-        AVISO_JANELA.unlink()
-        print(f"Janela do LinkedIn ampliada para {JANELA_LINKEDIN_DIAS} dias nesta rodada (aviso de uso único).")
+    JA_VISTAS.update(vistas)
 
     ids = []
-    if argumento("--linkedin-ids"):
+    so_ids = bool(argumento("--linkedin-ids"))
+    base = int((CFG.get("linkedin") or {}).get("janela_dias") or 2)
+    JANELA_LINKEDIN_DIAS = base
+    dias_sem_coleta = dias_desde_ultima_coleta(hoje)
+    if so_ids:
+        pass
+    elif argumento("--janela-linkedin"):
+        JANELA_LINKEDIN_DIAS = int(argumento("--janela-linkedin"))
+    elif AVISO_JANELA.exists() and marcar:
+        JANELA_LINKEDIN_DIAS = int(AVISO_JANELA.read_text().strip() or base)
+        AVISO_JANELA.unlink()
+        print(f"Janela do LinkedIn ampliada para {JANELA_LINKEDIN_DIAS} dias nesta rodada (aviso de uso único).")
+    elif dias_sem_coleta:
+        JANELA_LINKEDIN_DIAS = min(max(base, dias_sem_coleta + 1), max(base, JANELA_MAXIMA_AUTOMATICA))
+        if dias_sem_coleta > 1:
+            print(f"Última coleta há {dias_sem_coleta} dias: janela do LinkedIn em {JANELA_LINKEDIN_DIAS} dias.")
+
+    if so_ids:
         ids = [i for i in re.split(r"[,\s]+", argumento("--linkedin-ids")) if i.isdigit()]
         tarefas = [("Alertas do LinkedIn por e-mail", linkedin_por_ids, ids)]
     else:
@@ -600,43 +748,74 @@ def main():
             except Exception as erro:  # uma fonte fora do ar não derruba as outras
                 erros.append(f"{futuros[futuro]}: {erro}")
 
-    # Fontes diretas (site da empresa) primeiro, para vencerem a cópia do agregador.
-    encontradas.sort(key=lambda v: v["fonte"] in FONTES_AGREGADAS)
-    novas, vistas_hoje = [], set()
+    # Fonte preferida primeiro (ver prioridade), para vencer a cópia da mesma vaga.
+    encontradas.sort(key=lambda v: prioridade(v["fonte"]))
+    novas, vistas_hoje, melhor_fonte = [], set(), {}
     for v in encontradas:
         chave_ct = f"ct:{normalizar(v['empresa'])}|{normalizar(v['cargo'])}|{normalizar(v['local'])[:40]}"
         if v["chave"] in vistas or chave_ct in vistas or chave_ct in vistas_hoje:
             continue
+        # A mesma vaga chega pelo site da empresa e pelo LinkedIn ou agregador, com o
+        # local escrito de outro jeito: fica só a da fonte preferida.
+        empresa_cargo = f"{nome_simples(v['empresa'])}|{nome_simples(v['cargo'])}"
+        if melhor_fonte.get(empresa_cargo, 99) < prioridade(v["fonte"]):
+            if marcar:
+                vistas[v["chave"]] = hoje
+                vistas[chave_ct] = hoje
+            continue
+        melhor_fonte.setdefault(empresa_cargo, prioridade(v["fonte"]))
         vistas_hoje.add(chave_ct)
         novas.append(v)
         if marcar:
             vistas[v["chave"]] = hoje
             vistas[chave_ct] = hoje
 
+    historico = carregar_historico()
+    for v in novas:
+        anotar_historico(v, historico)
+
     limite = (dt.date.today() - dt.timedelta(days=DIAS_MEMORIA)).isoformat()
     vistas = {k: d for k, d in vistas.items() if d >= limite}
 
     DADOS.mkdir(exist_ok=True)
     arquivo = DADOS / (f"novas-{hoje}.json" if marcar else f"teste-{hoje}.json")
-    if (ids or not marcar) and arquivo.exists():  # soma à coleta anterior do dia em vez de apagar
+    avisos = list(AVISOS)
+    saida = {"data": hoje, "dias_desde_ultima_coleta": dias_sem_coleta, "janela_linkedin_dias": JANELA_LINKEDIN_DIAS}
+    desta_rodada = len(novas)
+    if arquivo.exists():
+        # Segunda rodada no mesmo dia (alertas por e-mail, nova coleta ou novo teste): soma ao que já foi gravado.
         anterior = json.loads(arquivo.read_text(encoding="utf-8"))
         chaves = {v.get("chave") for v in novas}
         novas = [v for v in anterior.get("vagas", []) if v.get("chave") not in chaves] + novas
         erros = anterior.get("erros", []) + erros
-    arquivo.write_text(json.dumps({"data": hoje, "erros": sorted(erros), "vagas": novas},
-                                  ensure_ascii=False, indent=2), encoding="utf-8")
+        avisos = anterior.get("avisos", []) + avisos
+        if so_ids:
+            saida.update({k: anterior[k] for k in ("dias_desde_ultima_coleta", "janela_linkedin_dias") if k in anterior})
+    saida.update({"erros": sorted(set(erros)), "avisos": sorted(set(avisos)), "vagas": novas})
+    arquivo.write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
     if marcar:
         temp = VISTAS.with_suffix(".tmp")
         temp.write_text(json.dumps(vistas, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
         os.replace(temp, VISTAS)
 
+    print(f"{len(encontradas)} vagas passaram nos filtros, {desta_rodada} novas nesta rodada, "
+          f"{len(novas)} no arquivo do dia: {arquivo}")
     por_fonte = {}
     for v in novas:
         por_fonte[v["fonte"]] = por_fonte.get(v["fonte"], 0) + 1
-    print(f"{len(encontradas)} vagas passaram nos filtros, {len(novas)} novas. Arquivo: {arquivo}")
-    print("Novas por fonte: " + (", ".join(f"{f} {n}" for f, n in sorted(por_fonte.items())) or "nenhuma"))
-    for e in sorted(erros):
+    print("  por fonte: " + (", ".join(f"{f} {n}" for f, n in sorted(por_fonte.items())) or "nenhuma"))
+    ja = [v for v in novas if v.get("historico") or v.get("candidatura") or v.get("pasta_em_vagas")]
+    if ja:
+        print(f"  {len(ja)} com histórico (repostagem, candidatura já registrada ou empresa com pasta em vagas/): ver os campos no arquivo")
+    if so_ids:
+        print(f"  alertas: {len(ids)} IDs recebidos, {len(ids) - len(encontradas)} já vistos ou sem página")
+    else:
+        print(f"  dias desde a última coleta: {dias_sem_coleta if dias_sem_coleta is not None else 'primeira coleta'}"
+              f" | janela do LinkedIn: {JANELA_LINKEDIN_DIAS} dias")
+    for e in sorted(set(erros)):
         print(f"  fonte com erro: {e}")
+    for a in sorted(set(avisos)):
+        print(f"  aviso: {a}")
 
 
 if __name__ == "__main__":

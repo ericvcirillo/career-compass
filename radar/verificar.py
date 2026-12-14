@@ -40,7 +40,7 @@ ELIMINATORIAS = {
     "salário": re.compile(r"salary|compensation|pretens|expectation", re.I),
 }
 SALARIO_TEXTO = re.compile(
-    r"(?:salary|range|compensation|pay|sal[aá]rio|remunera[cç][aã]o|faixa)[^.]{0,80}?((?:US|R)?\$\s?[\d.,]+\s?[kK]?\s?(?:-|–|to|a|at[eé])\s?(?:US|R)?\$?\s?[\d.,]+\s?[kK]?[^.]{0,60})",
+    r"(?:salary|range|compensation|pay|sal[aá]rio|remunera[cç][aã]o|faixa)[^.]{0,80}?((?:US|R)?\$\s?[\d.,]+\s?[kK]?\s?(?:-|–|to|and|a|at[eé])\s?(?:US|R)?\$?\s?[\d.,]+\s?[kK]?[^.]{0,60})",
     re.I,
 )
 
@@ -370,6 +370,11 @@ def main():
         print(f"\nAnalisando a versão mais próxima do Brasil: {alvo['titulo']} | {alvo['local']}\n")
 
     d = detalhe(alvo)
+    if not d["salario"]:
+        # Muitas vagas só citam a faixa no texto (ex.: "salary range between $80k and $120k").
+        m = SALARIO_TEXTO.search(d.get("descricao") or "")
+        if m:
+            d["salario"] = ["(do texto da vaga) " + re.sub(r"\s+", " ", m.group(1)).strip()]
     hoje = dt.date.today()
     dias = (hoje - dt.date.fromisoformat(d["aberta_em"])).days if d.get("aberta_em") else None
     elim = eliminatorias(d["perguntas"])

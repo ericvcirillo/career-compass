@@ -80,7 +80,15 @@ blocos de código, para ela copiar sem perder formatação.
 
 - **"Buscando emprego":** até 5 cargos (os nomes que recrutador digita, da parte 6
   da bíblia), locais (cidade e/ou remoto no Brasil), tipos de contrato (tempo
-  integral, contrato/PJ se aceitar), início imediato.
+  integral, contrato/PJ se aceitar), início imediato. Marque todos os tipos de
+  localidade que ela aceita (remoto, híbrido, presencial).
+  **Cargos em português e em inglês.** O recrutador brasileiro busca pelo nome em
+  português; se ela só puser os nomes em inglês (ou o contrário), some das buscas
+  de metade dos recrutadores. Os cargos têm que existir no catálogo do LinkedIn:
+  confira digitando, porque nem todo nome aparece.
+  **Não estreite demais.** Tirar o híbrido ou a cidade, ou deixar só um tipo de
+  cargo, derruba os convites de recrutador. Se os convites caírem depois de uma
+  mudança, o primeiro suspeito é este campo.
   **Visibilidade:** para quem está sem emprego, o selo verde público costuma
   ajudar (rede e recrutadores veem). "Só recrutadores" é a opção discreta e a
   certa para quem está empregada e não quer que a empresa saiba. No modo
@@ -119,6 +127,22 @@ blocos de código, para ela copiar sem perder formatação.
   lembrar que comentar em posts da área também conta.
 - **Foto:** rosto e ombros, fundo neutro, boa luz. **Banner:** simples, com o que
   ela faz, ou neutro.
+
+## Ao aplicar no LinkedIn (cuidados que evitam retrabalho)
+
+Ela aplica (você não entra na conta dela). Avise antes:
+
+- **"Notificar a rede":** cada edição de cargo ou experiência tem essa opção. Se
+  ela quer discrição, deixe desligado antes de salvar.
+- **Colar texto junta as linhas** nas descrições de experiência: o editor às
+  vezes perde as quebras. Depois de colar, confira e, se precisar, quebre as
+  linhas com Enter.
+- **"Buscando emprego" pode abrir com campos desmarcados** ao editar (por exemplo,
+  os tipos de contrato). Confira tudo antes de salvar, toda vez.
+- **Perfil em outro idioma:** alguns campos (Prêmios, Projetos) não têm versão por
+  idioma; o texto vale para os dois perfis.
+- **Confira recarregando a página** depois de salvar. Só marque como feito o que
+  apareceu depois de recarregar.
 
 ## 5. Checklist
 

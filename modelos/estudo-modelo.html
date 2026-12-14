@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Empresa]: o que você precisa saber antes de [dia]</title>
+<!--
+  MODELO DO ARTIGO DE ESTUDO (etapa 6, /entrevista)
+
+  Um texto só, bom de ler no celular, com tudo o que a pessoa precisa saber antes
+  da conversa. Leitura longa de 15 a 30 minutos, com índice, barra de progresso e
+  contagem regressiva. Copie para vagas/<processo>/estudo-<empresa>.html e troque
+  todo [colchete]. Apague os comentários e as seções que não fizerem sentido.
+
+  Como escrever (o que faz o texto ser bom de ler):
+  - Escreva como uma boa matéria de revista, em segunda pessoa ("você"), com
+    frases curtas. Comece cada capítulo por algo concreto: uma cena, um número,
+    um exemplo ("Pense numa seguradora com 2 milhões de clientes...").
+  - Explique o domínio do zero, sem supor que ela conhece o jargão. Termo novo é
+    explicado na primeira vez que aparece e volta no glossário.
+  - Diga de onde veio cada número (classe "src") e marque o que é dedução sua
+    (tag "dedução") e o que está escrito na vaga (tag "da vaga").
+  - Toda informação sobre a empresa termina numa ponte com a história dela
+    (caixa "Sua ponte"), tirada da bíblia. Nunca invente experiência.
+  - Os pontos fracos não se escondem: cada um tem uma caixa com o risco e logo
+    depois a resposta honesta pronta para falar (classe "say").
+  - Sem emojis, sem travessões. Respeite biblia/regras-de-escrita.md.
+  - Nada de pretensão salarial no texto se ele for publicado ou virar áudio.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Leitura longa: coluna de texto de ~68ch, índice fixo à esquerda em telas largas, barra de progresso no topo. */
+:root{
+  --bg:#f7f5f1; --surface:#ffffff; --sunk:#efebe4; --ink:#1d2228; --muted:#5d6671; --line:#e1dbd1;
+  --accent:#1f6b5c; --accent-soft:#dcefe9; --warn:#9a5d08; --warn-soft:#fbefd9; --risk:#a13a2a; --risk-soft:#f8e1dc;
+  --serif:"Source Serif 4", Georgia, serif;
+  --sans:"Inter", "Segoe UI", system-ui, sans-serif;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121518; --surface:#191d21; --sunk:#20252a; --ink:#e7e9ec; --muted:#9aa3ad; --line:#2c3238;
+  --accent:#6fd0b8; --accent-soft:#163029; --warn:#e9b155; --warn-soft:#33270f; --risk:#f08a78; --risk-soft:#3a1d18; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18.5px;line-height:1.68}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.18;text-wrap:balance;margin:0}
+p{margin:0}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:20}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.topbar .t{font-weight:600;font-size:.9rem}
+.pill{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.layout{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1080px){.layout{grid-template-columns:230px minmax(0,1fr)}}
+nav.toc{display:none;font-family:var(--sans);font-size:.86rem}
+@media (min-width:1080px){nav.toc{display:block;position:sticky;top:76px;align-self:start;padding-top:48px}}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:c}
+nav.toc a{display:block;padding:5px 10px;border-radius:6px;color:var(--muted);text-decoration:none;border-left:2px solid transparent}
+nav.toc a:hover{color:var(--ink);background:var(--sunk)}
+nav.toc a.on{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+article{max-width:720px;padding:48px 0 96px;display:flex;flex-direction:column;gap:22px}
+.kicker{font-family:var(--sans);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);letter-spacing:-.02em}
+.dek{font-size:1.2rem;color:var(--muted);font-style:italic}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;gap:6px 18px;flex-wrap:wrap}
+h2{font-size:1.75rem;letter-spacing:-.01em;margin-top:34px;padding-top:6px}
+h2 .n{color:var(--accent);font-size:.9em;margin-right:10px}
+h3{font-size:1.18rem;margin-top:10px}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:7px}
+strong{font-weight:600}
+.box{font-family:var(--sans);font-size:.95rem;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.box.tldr{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.risk{background:var(--risk-soft);border-color:transparent}
+.box .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.box.warn .lab{color:var(--warn)} .box.risk .lab{color:var(--risk)}
+.pull{font-family:var(--display);font-size:1.45rem;line-height:1.35;border-left:4px solid var(--accent);padding:4px 0 4px 20px;margin:8px 0}
+.pull small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-family:var(--sans)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-size:1.45rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.9rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.src{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+.say{font-family:var(--sans);font-size:.95rem;background:var(--sunk);border-radius:10px;padding:14px 18px;line-height:1.6}
+.say .q{font-weight:600;margin-bottom:6px;display:block}
+.say p+p{margin-top:8px}
+.tag{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:2px}
+.tag.inf{background:var(--warn-soft);color:var(--warn)}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.d-box{fill:var(--sunk);stroke:var(--line)}
+.d-me{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.d-t{fill:var(--ink);font-family:var(--sans);font-size:13px}
+.d-b{font-weight:600}
+.d-m{fill:var(--muted);font-family:var(--sans);font-size:11.5px}
+.d-l{stroke:var(--muted);stroke-width:1.4;fill:none}
+.d-h{fill:var(--muted)}
+details{font-family:var(--sans);font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.check{font-family:var(--sans);font-size:.95rem;list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.box.ponte{background:var(--accent-soft);border-color:transparent}
+.box.ponte .lab{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media (max-width:600px){body{font-size:17px}h2{font-size:1.45rem}.pull{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar"><div class="in">
+  <span class="t">[Empresa] · [Cargo]</span>
+  <!-- data-quando: data e hora da conversa, com o fuso (-03:00 é Brasília) -->
+  <span class="pill" id="countdown" data-quando="2026-01-15T14:00:00-03:00">[dia, DD/MM, HH:MM]</span>
+</div></header>
+
+<div class="layout">
+<nav class="toc" aria-label="Índice">
+  <ol>
+    <li><a href="#resumo">Em 2 minutos</a></li>
+    <li><a href="#empresa">1. A empresa</a></li>
+    <li><a href="#problema">2. O problema que ela resolve</a></li>
+    <li><a href="#produto">3. Como o produto funciona</a></li>
+    <li><a href="#cargo">4. O que o cargo faz</a></li>
+    <li><a href="#encaixe">5. Onde você encaixa</a></li>
+    <li><a href="#riscos">6. Pontos de atenção</a></li>
+    <li><a href="#conversa">7. A conversa</a></li>
+    <li><a href="#perguntas">8. Suas perguntas</a></li>
+    <li><a href="#autoteste">9. Autoteste</a></li>
+    <li><a href="#glossario">10. Glossário</a></li>
+  </ol>
+</nav>
+
+<article>
+  <div class="kicker">Preparação · [etapa: conversa com RH, gestor, técnica]</div>
+  <h1>[Título com gancho: o que a empresa faz e por que ela precisa de alguém como você]</h1>
+  <p class="dek">[Uma frase dizendo o que o texto entrega.]</p>
+  <div class="meta">
+    <span>[Dia, DD/MM/AAAA, HH:MM, plataforma]</span>
+    <span>[Com quem, e o papel da pessoa]</span>
+    <span>Leitura de cerca de [20] minutos</span>
+  </div>
+
+  <section id="resumo" class="box tldr">
+    <span class="lab">Em 2 minutos</span>
+    <ul>
+      <li><strong>A empresa:</strong> [o que faz, tamanho, momento, em duas frases].</li>
+      <li><strong>O motivo da vaga:</strong> [por que esse cargo existe agora].</li>
+      <li><strong>O cargo:</strong> [o que a pessoa vai fazer no dia a dia].</li>
+      <li><strong>Seu melhor argumento:</strong> [as 2 ou 3 provas mais fortes da bíblia].</li>
+      <li><strong>Seus pontos de atenção:</strong> [as lacunas; todas têm resposta no capítulo 6].</li>
+    </ul>
+  </section>
+
+  <h2 id="empresa"><span class="n">1</span>A empresa em uma página</h2>
+  <p>[Origem, quem fundou, a tese, a expansão. Conte como história, não como ficha.]</p>
+  <div class="stats">
+    <div class="stat"><b>[número]</b><span>[o que é]</span></div>
+    <div class="stat"><b>[número]</b><span>[o que é]</span></div>
+    <div class="stat"><b>[número]</b><span>[o que é]</span></div>
+    <div class="stat"><b>[número]</b><span>[o que é]</span></div>
+  </div>
+  <p class="src">Fontes: [site, notícia com data, vaga]. [Quando as fontes divergem, diga e sugira como citar.]</p>
+  <h3>Quem são os clientes</h3>
+  <p>[Os clientes que aparecem no site e o padrão entre eles. O cliente-símbolo e a história que a empresa conta sobre ele.]</p>
+  <h3>Cultura e momento</h3>
+  <p>[O que dizem os funcionários (Glassdoor ou equivalente), notícias recentes, demissões, rodada de investimento.]</p>
+
+  <h2 id="problema"><span class="n">2</span>O problema que ela resolve</h2>
+  <p>[Comece por uma cena concreta do cliente da empresa, com números simples. Mostre a dor antes da solução.]</p>
+  <div class="pull">[A frase que resume o problema, de preferência de alguém da empresa.]<small>[quem disse, onde]</small></div>
+  <p>[Como a empresa resolve, em poucas linhas.]</p>
+
+  <h2 id="produto"><span class="n">3</span>Como o produto funciona</h2>
+  <p>[O produto em passos, do ponto de vista do cliente. Se for técnico, explique do zero.]</p>
+  <ol>
+    <li><strong>[Passo 1].</strong> [explicação]</li>
+    <li><strong>[Passo 2].</strong> [explicação]</li>
+    <li><strong>[Passo 3].</strong> [explicação]</li>
+  </ol>
+
+  <h2 id="cargo"><span class="n">4</span>O que o cargo provavelmente faz</h2>
+  <p>[Onde o cargo fica na empresa e com quem trabalha.]</p>
+  <!-- Diagrama opcional: o cargo no centro (classe d-me), as áreas em volta (d-box). -->
+  <div class="diagram" role="img" aria-label="[descrição do diagrama]">
+    <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-h"/></marker></defs>
+      <rect x="20" y="20" width="170" height="70" rx="10" class="d-box"/>
+      <text x="105" y="50" text-anchor="middle" class="d-t d-b">[Área 1]</text>
+      <text x="105" y="70" text-anchor="middle" class="d-m">[o que pede]</text>
+      <rect x="20" y="160" width="170" height="70" rx="10" class="d-box"/>
+      <text x="105" y="190" text-anchor="middle" class="d-t d-b">[Cliente]</text>
+      <text x="105" y="210" text-anchor="middle" class="d-m">[quem do cliente]</text>
+      <rect x="265" y="85" width="190" height="80" rx="12" class="d-me"/>
+      <text x="360" y="118" text-anchor="middle" class="d-t d-b">[Seu cargo]</text>
+      <text x="360" y="140" text-anchor="middle" class="d-m">[do que é dono]</text>
+      <rect x="530" y="85" width="150" height="80" rx="10" class="d-box"/>
+      <text x="605" y="118" text-anchor="middle" class="d-t d-b">[Área 2]</text>
+      <text x="605" y="140" text-anchor="middle" class="d-m">[o que faz]</text>
+      <path d="M190 62 L265 108" class="d-l" marker-end="url(#ah)"/>
+      <path d="M265 145 L190 190" class="d-l" marker-end="url(#ah)"/>
+      <path d="M455 125 L530 125" class="d-l" marker-end="url(#ah)"/>
+    </svg>
+  </div>
+  <h3>O que está escrito <span class="tag">da vaga</span></h3>
+  <ul>
+    <li>[responsabilidade da vaga]</li>
+    <li>[requisito obrigatório]</li>
+  </ul>
+  <h3>Como deve ser o dia a dia <span class="tag inf">dedução</span></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Fase ou rotina</th><th>O que você faria</th></tr></thead>
+    <tbody>
+      <tr><td>[fase]</td><td>[o que faria]</td></tr>
+      <tr><td>[fase]</td><td>[o que faria]</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Como o sucesso deve ser medido <span class="tag inf">dedução</span></h3>
+  <ul>
+    <li><strong>[indicador]:</strong> [o que mede e por que importa para a empresa]</li>
+  </ul>
+
+  <h2 id="encaixe"><span class="n">5</span>Onde você encaixa</h2>
+  <p>[Uma ponte por requisito importante: o que a vaga pede e a prova que você tem, tirada da bíblia.]</p>
+  <div class="tbl"><table>
+    <thead><tr><th>A vaga pede</th><th>Sua prova</th></tr></thead>
+    <tbody>
+      <tr><td>[requisito]</td><td>[história ou número da bíblia]</td></tr>
+      <tr><td>[requisito]</td><td>[história ou número da bíblia]</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box ponte">
+    <span class="lab">Sua ponte</span>
+    <p>[A frase que liga a sua trajetória ao cargo, para usar no começo da conversa.]</p>
+  </div>
+
+  <h2 id="riscos"><span class="n">6</span>Pontos de atenção, com a resposta pronta</h2>
+  <!-- Um par por lacuna: caixa "risk" (bloqueia) ou "warn" (pesa), e logo depois a resposta honesta. -->
+  <div class="box risk">
+    <span class="lab">[Lacuna principal]</span>
+    <p>[Por que pesa e o que a empresa deve querer saber.]</p>
+  </div>
+  <div class="say"><span class="q">Se perguntarem</span>
+    <p>"[Resposta honesta, com o que você já fez para cobrir: o case, o curso terminado, o exemplo real.]"</p>
+  </div>
+  <div class="box warn">
+    <span class="lab">[Outro ponto]</span>
+    <p>[Contexto.]</p>
+  </div>
+  <div class="say"><span class="q">Resposta curta</span>
+    <p>"[Resposta.]"</p>
+  </div>
+
+  <h2 id="conversa"><span class="n">7</span>A conversa</h2>
+  <p>[Formato, duração, quem conduz, o que essa etapa costuma avaliar e o que já aconteceu nas etapas anteriores.]</p>
+  <h3>Seu pitch, em cerca de 90 segundos</h3>
+  <div class="say">
+    <p>[Quem você é e o que resolve.]</p>
+    <p>[A trajetória em duas ou três frases, com um número.]</p>
+    <p>[Por que esta vaga, nesta empresa, agora.]</p>
+  </div>
+  <h3>Perguntas que devem aparecer</h3>
+  <details><summary>[Pergunta provável]</summary><p>[Rumo da resposta e qual história usar.]</p></details>
+  <details><summary>[Pergunta provável]</summary><p>[Rumo da resposta.]</p></details>
+  <details><summary>Qual a sua pretensão?</summary><p>[O que dizer, sem escrever o número aqui se o texto for publicado: "o número combinado está no candidatura.md".]</p></details>
+
+  <h2 id="perguntas"><span class="n">8</span>Suas perguntas</h2>
+  <p>[Escolha 3 ou 4 conforme o tempo. Sempre uma sobre próximas etapas e prazo.]</p>
+  <ol>
+    <li>"[pergunta sobre o desafio dos primeiros meses]"</li>
+    <li>"[pergunta sobre como o sucesso é medido]"</li>
+    <li>"Quais são as próximas etapas e em quanto tempo vocês decidem?"</li>
+  </ol>
+  <h3>Checklist de véspera</h3>
+  <ul class="check" id="checklist">
+    <li><input type="checkbox" data-k="c1"><span>Testar câmera, microfone, rede e a plataforma da conversa.</span></li>
+    <li><input type="checkbox" data-k="c2"><span>Se for mostrar algo na tela: abrir e testar antes, com plano B (print ou vídeo).</span></li>
+    <li><input type="checkbox" data-k="c3"><span>Ler o pitch em voz alta duas vezes.</span></li>
+    <li><input type="checkbox" data-k="c4"><span>Revisar as respostas do capítulo 6.</span></li>
+    <li><input type="checkbox" data-k="c5"><span>Decidir pretensão, piso e data de início.</span></li>
+    <li><input type="checkbox" data-k="c6"><span>Ter o currículo enviado aberto numa aba.</span></li>
+  </ul>
+
+  <h2 id="autoteste"><span class="n">9</span>Autoteste</h2>
+  <p>Tente responder em voz alta antes de abrir.</p>
+  <details><summary>[Pergunta de conferência sobre a empresa ou o domínio]</summary><p>[Resposta curta.]</p></details>
+  <details><summary>[Pergunta]</summary><p>[Resposta.]</p></details>
+
+  <h2 id="glossario"><span class="n">10</span>Glossário rápido</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Termo</th><th>O que é</th></tr></thead>
+    <tbody>
+      <tr><td>[termo]</td><td>[explicação em uma linha]</td></tr>
+    </tbody>
+  </table></div>
+  <!-- Se a conversa for em outro idioma, acrescente uma tabela de frases prontas
+       (o que dizer e a tradução) e frases para pedir que repitam. -->
+
+  <hr>
+  <p class="src">Fontes: [lista das fontes com data]. Montado em [DD/MM/AAAA].</p>
+</article>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){var y=scrollY+120,cur=0;targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  var cd=document.getElementById('countdown');var rotulo=cd.textContent;
+  var when=new Date(cd.dataset.quando).getTime();
+  function tick(){var d=when-Date.now();if(!(d>0)){cd.textContent=rotulo;return;}
+    var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000);
+    cd.textContent=(h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h+'h '+m+'min')+' para a conversa';}
+  tick();setInterval(tick,30000);
+
+  var KEY='checklist-'+location.pathname;var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  document.querySelectorAll('#checklist input').forEach(function(b){b.checked=!!st[b.dataset.k];
+    b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}});});
+})();
+</script>
+</body>
+</html>

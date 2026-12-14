@@ -22,9 +22,16 @@ included, with nothing made up about you.
    goals, scores each one and, once a month, runs a **skill-gap analysis**: the
    requirements that keep showing up in the best openings and that you don't
    meet yet. That becomes your study list.
-4. **When it's time to move.** Tailored resume (HTML/PDF, PT and EN), LinkedIn
-   rewrite, form answers and cover letter per opening, and interview prep. All
-   generated from the bible.
+4. **When it's time to move.** An application queue that keeps the best
+   openings from being forgotten, tailored resume (HTML/PDF, PT and EN), LinkedIn
+   rewrite, form answers and cover letter per opening. All generated from the
+   bible.
+5. **Interview prep that goes past the usual.** A long-form study article built
+   to be read on a phone, a crash course when the role needs a field you don't
+   know, real stories ready with the numbers you actually have, a small proof
+   project for your main weakness, phone practice and an optional audiobook.
+   With the interviewer's consent, conversations can be recorded, transcribed
+   locally and analyzed for the next round.
 
 ## Design principles
 
@@ -42,7 +49,8 @@ included, with nothing made up about you.
 ## Requirements
 
 - [Claude Code](https://claude.com/claude-code) (desktop app or CLI).
-- Python 3 for the job radar (standard library only).
+- Python 3 for the job radar (standard library only). Audio and transcription
+  are optional and need `edge-tts`, `ffmpeg` and `faster-whisper`.
 
 ## Quick start
 
@@ -86,10 +94,22 @@ mundo corporativo.
 - **Currículo base** em PDF (e em inglês, se fizer sentido para você).
 - **LinkedIn revisado:** título, Sobre, experiências e competências, prontos para
   copiar e colar.
-- **Candidaturas:** você escolhe uma vaga e recebe o currículo adaptado, a carta
-  e as respostas do formulário.
-- **Preparação de entrevista** para cada processo, com um treino que dá para
-  fazer pelo celular.
+- **Fila de candidatura:** as vagas boas de todos os dias numa fila só. Você
+  pede "qual a próxima vaga?" e o Claude confere se ela ainda está aberta e
+  monta a candidatura. Nada de vaga boa esquecida.
+- **Candidaturas:** você escolhe uma vaga (ou pega a próxima da fila) e recebe o
+  currículo adaptado, a carta e as respostas do formulário.
+- **Preparação de entrevista** para cada processo:
+  - um **artigo de estudo** bom de ler no celular, com a empresa, o cargo, onde
+    você encaixa e as respostas prontas para os seus pontos fracos;
+  - um **estudo do zero** quando a vaga pede um assunto que você não domina;
+  - os seus **casos prontos**, com detalhe e números verdadeiros;
+  - um **case de prova** para a sua principal fraqueza, mesmo quando a empresa
+    não pede (é o que mais impressiona);
+  - **treino pelo celular** com o Claude e, se quiser, um **audiobook** para
+    ouvir no trajeto;
+  - **gravação e análise** de cada conversa (com o consentimento do
+    entrevistador), para melhorar de uma etapa para a outra.
 - **Site pessoal** (opcional, só se fizer sentido na sua área).
 
 ## Do que você precisa
@@ -99,7 +119,8 @@ mundo corporativo.
 - Tempo para a entrevista da bíblia: umas 1 a 2 horas no total. Dá para dividir
   em vários dias; o Claude salva o progresso e retoma de onde parou.
 - Python 3 para o radar (sem bibliotecas extras). O Claude te ajuda a instalar
-  se precisar.
+  se precisar. O áudio e a transcrição de gravações são opcionais e pedem duas
+  instalações a mais, que o Claude também faz com você.
 - Se tiver, o seu currículo antigo e o PDF do seu LinkedIn (no seu perfil:
   **Mais > Salvar como PDF**). Coloque na pasta `entrada/`. Isso encurta
   bastante a entrevista.
@@ -127,13 +148,36 @@ corrigir.
 | 2 | Currículo base | `/curriculo` | `curriculo/` (HTML e PDF) |
 | 3 | LinkedIn | `/linkedin` | `linkedin/linkedin.md` com os textos prontos |
 | 4 | Radar de mercado | `/radar` | Relatório diário e análise de lacunas em `radar/relatorios/` |
-| 5 | Candidatura para uma vaga | `/vaga` | `vagas/<empresa-cargo>/` |
-| 6 | Entrevista | `/entrevista` | Preparação e treino do processo |
+| 5 | Candidatura para uma vaga | `/vaga` ou `/proxima-vaga` | `vagas/<empresa-cargo>/` |
+| 6 | Entrevista | `/entrevista` | Artigo de estudo, casos, case, treino e análise das conversas |
 | 7 | Site pessoal (opcional) | `/site` | `site/` |
 
 Quem não está procurando emprego agora pode parar na etapa 4: a bíblia, os
 objetivos e o radar já dão o mapa. As etapas 5 e 6 ficam para quando fizer
 sentido.
+
+## Novidades de dezembro de 2026
+
+- **Radar:** o LinkedIn cobre sozinho os dias em que o computador ficou desligado
+  e não baixa de novo vaga já vista. Vagas repostadas e vagas que você já fez não
+  voltam como novidade, e uma vaga que chega por duas fontes aparece uma vez só.
+  O salário que só aparece no texto da vaga agora é lido.
+- **Fila de candidatura:** `/proxima-vaga` e a seção "Fila de candidatura" em todo
+  relatório.
+- **Entrevista:** artigo de estudo (`modelos/estudo-modelo.html`), estudo de
+  domínio novo, casos prontos, case de prova para a fraqueza, audiobook e
+  gravação com transcrição e análise (`ferramentas/`).
+- **LinkedIn:** cuidados com o "Buscando emprego" (cargos em português e em
+  inglês, não estreitar demais) e com a edição do perfil.
+
+**Se você já tinha começado com uma versão anterior:** baixe esta numa pasta nova
+e peça ao Claude, na sua pasta antiga: "Atualize esta pasta com o Career Compass
+novo que está em <caminho da pasta nova>, sem mexer na minha bíblia, no meu
+currículo, nos meus textos do LinkedIn, nas minhas vagas nem no histórico do
+radar". Ele troca os roteiros, os modelos, os scripts e as ferramentas, e junta
+as seções novas em `radar/perfil.md`, `radar/formato.md` e
+`radar/tarefa-agendada.md` com o que você já tinha preenchido. Depois, ele
+atualiza o texto da tarefa agendada.
 
 ## Privacidade
 
@@ -145,6 +189,8 @@ sentido.
   LinkedIn nem site.
 - Documentos com CPF ou RG (histórico escolar, por exemplo) ficam em
   `documentos/` e nunca são publicados.
+- Gravação de entrevista só com o entrevistador sabendo, e fica só com você. A
+  transcrição roda no seu computador, sem mandar o áudio para nenhum serviço.
 
 ## Estrutura
 
@@ -152,8 +198,9 @@ sentido.
 |-------|---------|
 | `CLAUDE.md` | Instruções que o Claude lê em toda conversa: papel, regras e status. |
 | `.claude/commands/` | Roteiro de cada etapa (viram os atalhos `/etapa`). |
-| `modelos/` | Modelos da bíblia, do currículo, da candidatura e as regras de escrita. |
-| `radar/` | Scripts do radar (coleta, verificação, relatório e análise de lacunas). |
+| `modelos/` | Modelos da bíblia, do currículo, da candidatura, do artigo de estudo e as regras de escrita. |
+| `radar/` | Scripts do radar (coleta, verificação, relatório, análise de lacunas e fila de candidatura). |
+| `ferramentas/` | Audiobook de estudo e transcrição local de gravações. |
 | `entrada/`, `documentos/`, `vagas/` | Onde entra o seu material e saem as candidaturas. |
 
 ## Licença

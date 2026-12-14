@@ -264,6 +264,69 @@ def tabela_descartadas(vagas):
 <th>Motivo</th><th>Requisitos que faltam</th><th></th></tr></thead><tbody>{"".join(linhas)}</tbody></table></div>"""
 
 
+def fila_de_candidatura(data):
+    """Vagas recomendadas em qualquer dia que ainda esperam uma ação da pessoa.
+
+    Usa a mesma fila de proxima_vaga.py: tira o que está em candidaturas.json e as
+    empresas com pasta em ../vagas/. Mostra também o que foi preparado e ainda não foi
+    marcado como enviado. É a situação no momento em que o HTML é gerado.
+    """
+    import datetime as dt
+    sys.path.insert(0, str(PASTA))  # funciona com python -I
+    import proxima_vaga as pv
+
+    hoje = dt.date.today()
+
+    def dias(iso):
+        try:
+            return (hoje - dt.date.fromisoformat(iso)).days
+        except (TypeError, ValueError):
+            return None
+
+    registro, pastas = pv.carregar_registro(), pv.empresas_com_pasta()
+    fila = [v for v in pv.todas_as_vagas() if v.get("grupo") in pv.ORDEM_GRUPO
+            and not pv.no_registro(v, registro) and not pv.tem_pasta(v, pastas)]
+    fila.sort(key=lambda v: (pv.ORDEM_GRUPO[v["grupo"]], -float((v.get("notas") or {}).get("pontuacao") or 0)))
+    fortes = [v for v in fila if v["grupo"] in ("top3", "vale")]
+    avaliar = [v for v in fila if v["grupo"] == "avaliar"]
+    preparadas = [c for c in registro if c.get("status") == "preparada"]
+    if not (fortes or avaliar or preparadas):
+        return ""
+
+    def curto(texto, limite=110):
+        texto = str(texto)
+        return texto if len(texto) <= limite else texto[:limite].rsplit(" ", 1)[0] + "..."
+
+    def linha(v):
+        idade = dias(v.get("primeira_vez"))
+        novo = ' <span class="st ok">hoje</span>' if v.get("data_relatorio") == data else ""
+        link = pv.link_de(v)
+        abrir = f'<a href="{e(link)}" target="_blank" rel="noopener">abrir</a>' if link else ""
+        return f"""<tr><td><b>{e(v.get("cargo"))}</b><br>{e(v.get("empresa"))}{novo}</td>
+<td>{e(pv.NOME_GRUPO.get(v["grupo"], v["grupo"]))}</td><td class="num">{fmt((v.get("notas") or {}).get("pontuacao"))}</td>
+<td>{e(curto(v.get("ganho") or "não informado"))}</td><td class="num">{f"há {idade} dia{'s' if idade > 1 else ''}" if idade else "hoje"}</td><td>{abrir}</td></tr>"""
+
+    partes = []
+    if fortes:
+        partes.append(f"""<div class="tabela"><table><thead><tr><th>Vaga</th><th>Grupo</th><th>Pontos</th><th>Ganho</th>
+<th>No radar</th><th></th></tr></thead><tbody>{"".join(linha(v) for v in fortes)}</tbody></table></div>""")
+    else:
+        partes.append('<p class="vazio">Nenhuma vaga de Top 3 ou Valem a pena esperando candidatura.</p>')
+    notas = []
+    if avaliar:
+        nomes = ", ".join(f"{v.get('empresa')} ({fmt((v.get('notas') or {}).get('pontuacao'))})" for v in avaliar[:6])
+        notas.append(f"Em Avaliar, sem decisão: {len(avaliar)} vagas. As de maior pontuação: {nomes}.")
+    for c in preparadas:
+        idade = dias(c.get("data"))
+        notas.append(f"Preparada e sem envio registrado: {c.get('cargo')}, {c.get('empresa')}"
+                     f"{f' (há {idade} dia' + ('s' if idade > 1 else '') + ')' if idade else ''}. Se já enviou, é só avisar o Claude.")
+    if notas:
+        partes.append(f'<ul class="lista-obs" style="margin-top:12px">{"".join(f"<li>{e(n)}</li>" for n in notas)}</ul>')
+    return f"""<section id="fila"><h2>Fila de candidatura</h2>
+<p class="sub">Vagas recomendadas que ainda esperam você, na ordem em que o Claude vai sugerir quando você pedir a próxima vaga. Situação em {hoje.strftime("%d/%m/%Y")}.</p>
+{"".join(partes)}</section>"""
+
+
 def gerar(data):
     dados = json.loads((RELATORIOS / f"{data}.json").read_text(encoding="utf-8"))
     vagas = dados.get("vagas") or []
@@ -313,6 +376,15 @@ def gerar(data):
 <p class="sub">O que se sabe do mercado para o seu objetivo, além das vagas de hoje. Cada item diz a fonte e quantas vagas sustentam a conclusão.</p>
 <ul class="lista-obs">{itens}</ul></section>""")
         indice.append('<li><a href="#mercado">Retrato do mercado</a></li>')
+    try:
+        fila = fila_de_candidatura(data)
+    except Exception as erro:  # a fila é um extra: não pode derrubar o relatório
+        fila = ""
+        print(f"Aviso: a fila de candidatura não foi gerada ({erro}).")
+    if fila:
+        corpo.append(fila)
+        indice.append('<li><a href="#fila">Fila de candidatura</a></li>')
+
     obs = list(dados.get("observacoes") or [])
     erros = dados.get("fontes_com_erro") or []
     obs.append("Fontes com erro: " + (", ".join(erros) if erros else "nenhuma."))
